@@ -23,6 +23,9 @@
   .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--stroke); }
   .code { font: 700 22px/1 ui-monospace, monospace; letter-spacing: 2px; color: var(--accent); }
   ol { padding-left: 22px; }
+.gplay { display: inline-flex; align-items: center; transition: transform .2s; }
+.gplay:hover { transform: translateY(-2px); }
+.gplay img { height: 50px; width: auto; display: block; }
 </style>
 </head>
 <body>
@@ -39,7 +42,9 @@ your own playlist from a provider you already use.</p>
     <h3>Android TV, Fire TV, phones and tablets</h3>
     <a class="btn" href="https://github.com/Doodcom/doodcom-player-releases/releases/latest/download/doodcom-player.apk">Download for Android</a>
     <p>On a Fire TV or TV box, in the <strong>Downloader</strong> app type <span class="code">3665162</span></p>
-    <p class="dim">Also coming to Google Play. This copy updates itself; the Google Play copy is updated by Google Play.</p>
+    <p>Or get it from Google Play:</p>
+    <p><a class="gplay" href="https://play.google.com/store/apps/details?id=com.doodcom.player" target="_blank" rel="noopener"><img src="/img/google-play.png" alt="Get it on Google Play" width="168" height="50"></a></p>
+    <p class="dim">The copy from this page updates itself; the Google Play copy is updated by Google Play. Pick one: they can't update each other.</p>
     <h3>Linux PC</h3>
     <a class="btn ghost" href="https://github.com/Doodcom/doodcom-player-releases/releases/latest">Download for Linux (.deb)</a>
   </section>
@@ -66,8 +71,7 @@ your own playlist from a provider you already use.</p>
   <li>Open the app and add your playlist. It looks for updates by itself.</li>
 </ol>
 
-<p class="dim" style="margin-top:32px">Doodcom Pro, which unlocks extra features, will be available here
-soon. <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy</a> ·
+<p class="dim" style="margin-top:32px"><a href="/pro/">Doodcom Pro</a> unlocks extra features. <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy</a> ·
 <a href="mailto:support@doodcom.com">support@doodcom.com</a></p>
 </main>
 </body>
