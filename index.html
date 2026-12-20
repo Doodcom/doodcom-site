@@ -58,6 +58,9 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .links { display: flex; gap: 26px; align-items: center; font-size: 15px; }
 .links a { text-decoration: none; color: var(--dim); transition: color .2s; }
 .links a:hover { color: var(--text); }
+.links a { white-space: nowrap; }
+/* The full menu needs about 1100px: narrower than that, the links that only jump down this page go. */
+@media (max-width: 1120px) { .links a[href^="#"] { display: none; } }
 .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--lime); color: var(--onlime) !important; font-weight: 600; text-decoration: none; padding: 14px 26px; border-radius: 999px; transition: transform .2s, box-shadow .2s; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 -2px rgba(200,244,50,.25); }
 .btn.ghost { background: transparent; color: var(--text) !important; border: 1px solid #3a3a31; }
@@ -307,6 +310,9 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
   .stage .peek { width: 26%; } .stage .peek.a { left: -2%; top: -12%; } .stage .peek.b { right: -2%; }
   body { font-size: 17px; }
 }
+/* Phones: a smaller logo and buttons, so both buttons fit beside it. */
+@media (max-width: 440px) { nav .logo { font-size: 21px; } nav .links .btn.small { padding: 7px 11px; font-size: 13px; } }
+@media (max-width: 340px) { nav .links .btn.ghost { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rv { opacity: 1; transform: none; }
@@ -557,7 +563,7 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
       <details><summary>Do I need an account?</summary><p>No. An account is optional and only used to bring your setup to your other devices. Without one, everything stays on your device.</p></details>
       <details><summary>Which devices does it work on?</summary><p>Android TV boxes, Fire TV sticks, Formuler boxes, the NVIDIA Shield, Android phones and tablets, and Linux PCs.</p></details>
       <details><summary>How do I delete my account?</summary><p>In the app go to Settings, then Account, then Delete account. You can also follow the steps on the <a class="lime" href="/delete-account/">delete account page</a>.</p></details>
-      <details><summary>I need help.</summary><p>Email <a class="lime" href="mailto:support@doodcom.com">support@doodcom.com</a> and we'll get back to you.</p></details>
+      <details><summary>I need help.</summary><p>Email <a class="lime" href="mailto:support@doodcom.com">support@doodcom.com</a> and we'll get back to you. You can also ask on <a class="lime" href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">our Reddit page</a>.</p></details>
     </div>
   </div>
 </section>
@@ -570,7 +576,7 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
 <footer>
   <div class="wrap">
     <div><a class="logo" href="/" aria-label="Doodcom Player home"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></a><div>© 2026 Doodcom, United Kingdom</div></div>
-    <div><a href="/download/">Download</a><a href="/pro/">Pro</a><a href="/account/">My account</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="mailto:support@doodcom.com">support@doodcom.com</a></div>
+    <div><a href="/download/">Download</a><a href="/pro/">Pro</a><a href="/account/">My account</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">Reddit</a><a href="mailto:support@doodcom.com">support@doodcom.com</a></div>
   </div>
   <div class="wrap" style="margin-top:14px"><div style="font-size:13px">Doodcom Player is a media player only and provides no content. Google Play is a trademark of Google LLC.</div></div>
 </footer>
