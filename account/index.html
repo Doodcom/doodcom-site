@@ -7,9 +7,9 @@
 <title>My account · Doodcom</title>
 <link rel="icon" href="/img/icon.png">
 <style>
-@font-face { font-family: "Big Shoulders"; src: url(/fonts/BigShouldersDisplay-Black.ttf); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Plex"; src: url(/fonts/IBMPlexSans-Regular.ttf); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex"; src: url(/fonts/IBMPlexSans-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Big Shoulders"; src: url(/fonts/BigShouldersDisplay-Black.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Plex"; src: url(/fonts/IBMPlexSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url(/fonts/IBMPlexSans-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 :root { --bg: #0a0a08; --panel: #141411; --line: #25251f; --text: #eef0e3; --dim: #a3a597; --lime: #c8f432; --orange: #ff7a2f; --onlime: #11140a; --bad: #ff6b5a; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Plex", system-ui, sans-serif; }
@@ -195,7 +195,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
 
     <section class="card">
       <h2>Delete account</h2>
-      <p class="note">Deletes your Doodcom account and everything synced to it, straight away and for good. Pro bought through Google Play can come back: make a new account and sign in with it in the app. Pro from a gift code can't. A subscription keeps being charged until you cancel it in Google Play.</p>
+      <p class="note">Deletes your Doodcom account and everything synced to it, straight away and for good. Pro bought through Google Play can come back: make a new account and sign in with it in the app. Pro bought on doodcom.com or from a gift code can't. A subscription keeps being charged until you cancel it: in Google Play, or at <a href="https://link.com" target="_blank" rel="noopener">link.com</a> if you bought it here.</p>
       <label for="delete-current">Your password</label>
       <input id="delete-current" type="password" autocomplete="current-password">
       <label for="confirm-delete">Type DELETE to confirm</label>

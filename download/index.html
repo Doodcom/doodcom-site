@@ -4,76 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Doodcom</title>
-<meta name="description" content="Download Doodcom Player and Doodcom Hub for Android TV boxes, Fire TV, phones, tablets and Linux PCs.">
-<style>
-  :root { --bg: #0d0d0b; --panel: #171713; --stroke: #2b2a24; --text: #e9e6dc; --dim: #a7a397; --accent: #c8f53a; --on-accent: #12140a; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
-  main { max-width: 900px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font-size: 36px; line-height: 1.15; margin: 0 0 8px; }
-  h2 { font-size: 24px; margin: 0 0 4px; }
-  h3 { font-size: 17px; margin: 22px 0 6px; color: var(--accent); }
-  p, li { color: var(--text); }
-  .dim { color: var(--dim); }
-  a { color: var(--accent); }
-  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
-  .app { background: var(--panel); border: 1px solid var(--stroke); border-radius: 18px; padding: 24px; }
-  .btn { display: inline-block; margin: 6px 8px 0 0; padding: 11px 18px; border-radius: 999px; font-weight: 700;
-         text-decoration: none; background: var(--accent); color: var(--on-accent); }
-  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--stroke); }
-  .code { font: 700 22px/1 ui-monospace, monospace; letter-spacing: 2px; color: var(--accent); }
-  ol { padding-left: 22px; }
-.gplay { display: inline-flex; align-items: center; transition: transform .2s; }
-.gplay:hover { transform: translateY(-2px); }
-.gplay img { height: 50px; width: auto; display: block; }
-</style>
+<meta name="description" content="Download Doodcom Player and Doodcom Hub for Android TV boxes, Fire TV, phones, tablets and Linux PCs. Free, with no adverts.">
+<meta name="theme-color" content="#0a0a08">
+<meta property="og:title" content="Download Doodcom">
+<meta property="og:description" content="Download Doodcom Player and Doodcom Hub for Android TV boxes, Fire TV, phones, tablets and Linux PCs. Free, with no adverts.">
+<meta property="og:image" content="https://doodcom.com/img/share.jpg">
+<meta property="og:url" content="https://doodcom.com/download/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://doodcom.com/download/">
+<link rel="icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<main>
-<h1>Download Doodcom</h1>
-<p class="dim">Both apps are free to download. They don't come with any channels, films or series: you add
-your own playlist from a provider you already use.</p>
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Doodcom Player home"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></a>
+    <div class="links">
+      <a class="jump" href="/#features">Features</a>
+      <a class="jump" href="/#look">Screenshots</a>
+      <a class="jump" href="/#remote">Remote</a>
+      <a class="jump" href="/#faq">Questions</a>
+      <a href="/download/" class="on" aria-current="page">Download</a>
+      <a href="/pro/">Pro</a>
+      <a href="/help/">Help</a>
+      <a class="btn small ghost" href="/account/#register" data-out>Register</a>
+      <a class="btn small" href="/account/" data-out>Sign in</a>
+      <a class="btn small" href="/account/" data-me hidden></a>
+      <a class="btn small keep bar-dl" href="/download/">Download</a>
+      <button class="burger" id="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="/">Home</a><a href="/download/" class="on" aria-current="page">Download</a><a href="/pro/">Doodcom Pro</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/account/" data-out>Sign in</a><a href="/account/#register" data-out>Register</a><a href="/account/" data-me hidden></a>
+  </div>
+</nav>
+<main class="page">
+<div class="eyebrow">Free, with no adverts</div>
+<h1>Download <span class="lime">Doodcom.</span></h1>
+<p class="lead">Both apps are free to download, with everything in <a href="/pro/">Doodcom Pro</a> free for the first 7 days. They don't come with any channels, films or series: you add your own playlist from a provider you already use.</p>
 
-<div class="apps">
-  <section class="app">
+<div class="cards two">
+  <section class="card best">
     <h2>Doodcom Player</h2>
-    <p class="dim">Live TV with a full guide, catch-up, films and series, recording and multi-view, for your
-    own Xtream Codes or M3U playlist.</p>
+    <p>Live TV with a full guide, catch-up, films and series, recording and multi-view, for your own Xtream Codes or M3U playlist.</p>
     <h3>Android TV, Fire TV, phones and tablets</h3>
     <a class="btn" href="https://github.com/Doodcom/doodcom-player-releases/releases/latest/download/doodcom-player.apk">Download for Android</a>
-    <p>On a Fire TV or TV box, in the <strong>Downloader</strong> app type <span class="code">3665162</span></p>
+    <p style="margin-top:16px">On a Fire TV or TV box, in the <strong>Downloader</strong> app type <span class="code">3665162</span></p>
     <p>Or get it from Google Play:</p>
     <p><a class="gplay" href="https://play.google.com/store/apps/details?id=com.doodcom.player" target="_blank" rel="noopener"><img src="/img/google-play.png" alt="Get it on Google Play" width="168" height="50"></a></p>
     <p class="dim">The copy from this page updates itself; the Google Play copy is updated by Google Play. Pick one: they can't update each other.</p>
     <h3>Linux PC</h3>
-    <a class="btn ghost" href="https://github.com/Doodcom/doodcom-player-releases/releases/latest">Download for Linux (.deb)</a>
+    <a class="btn ghost" href="https://github.com/Doodcom/doodcom-player-releases/releases/latest/download/doodcom-player.deb">Download for Linux (.deb)</a>
   </section>
 
-  <section class="app">
+  <section class="card">
     <h2>Doodcom Hub</h2>
-    <p class="dim">Everything in Doodcom Player, plus Stream: films and series from add-ons you choose, with
-    Trakt and your own debrid account.</p>
+    <p>Everything in Doodcom Player, plus Stream: films and series from add-ons you choose, with Trakt, Simkl and your own debrid account.</p>
     <h3>Android TV, Fire TV, phones and tablets</h3>
     <a class="btn" href="https://github.com/Doodcom/doodcom-hub-releases/releases/latest/download/doodcom-hub.apk">Download for Android</a>
-    <p>On a Fire TV or TV box, in the <strong>Downloader</strong> app type <span class="code">7557154</span></p>
+    <p style="margin-top:16px">On a Fire TV or TV box, in the <strong>Downloader</strong> app type <span class="code">7557154</span></p>
     <h3>Linux PC</h3>
-    <a class="btn ghost" href="https://github.com/Doodcom/doodcom-hub-releases/releases/latest">Download for Linux (.deb)</a>
+    <a class="btn ghost" href="https://github.com/Doodcom/doodcom-hub-releases/releases/latest/download/doodcom-hub.deb">Download for Linux (.deb)</a>
   </section>
 </div>
 
-<h2 style="margin-top:40px">Installing on a TV box or Fire TV</h2>
+<h2 id="tv-box">Installing on a TV box or Fire TV</h2>
 <ol>
   <li>Install the free <strong>Downloader</strong> app from your box's app store.</li>
-  <li>Allow Downloader to install apps: on Fire TV, <em>Settings → My Fire TV → Developer options → Install
-      unknown apps → Downloader → On</em>. On other boxes Android asks the first time.</li>
-  <li>In Downloader, type the app's code (or its download address) and press <strong>Go</strong>, then
-      <strong>Install</strong>.</li>
+  <li>Allow Downloader to install apps: on Fire TV, <em>Settings → My Fire TV → Developer options → Install unknown apps → Downloader → On</em>. On other boxes Android asks the first time.</li>
+  <li>In Downloader, type the app's code (or its download address) and press <strong>Go</strong>, then <strong>Install</strong>.</li>
   <li>Open the app and add your playlist. It looks for updates by itself.</li>
 </ol>
-
-<p class="dim" style="margin-top:32px"><a href="/pro/">Doodcom Pro</a> unlocks extra features. <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy</a> ·
-<a href="mailto:support@doodcom.com">support@doodcom.com</a> ·
-<a href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">Join us on Reddit</a></p>
+<p>Stuck? See the <a href="/help/">Help page</a>.</p>
 </main>
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="/" aria-label="Doodcom Player home"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></a><div>© 2026 Doodcom, United Kingdom</div></div>
+    <div><a href="/download/">Download</a><a href="/pro/">Pro</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/account/">My account</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">Reddit</a><a href="mailto:support@doodcom.com">support@doodcom.com</a></div>
+  </div>
+  <div class="wrap" style="margin-top:14px"><div style="font-size:13px">Doodcom Player is a media player only and provides no content. Google Play is a trademark of Google LLC.</div></div>
+</footer>
+<script src="/site.js"></script>
 </body>
 </html>

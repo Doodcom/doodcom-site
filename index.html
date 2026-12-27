@@ -16,63 +16,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://doodcom.com/">
 <link rel="icon" href="/img/icon.png">
-<link rel="preload" href="/fonts/BigShouldersDisplay-Black.ttf" as="font" type="font/ttf" crossorigin>
-<style>
-@font-face { font-family: "Big Shoulders"; src: url(/fonts/BigShouldersDisplay-Black.ttf); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Plex"; src: url(/fonts/IBMPlexSans-Regular.ttf); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex"; src: url(/fonts/IBMPlexSans-SemiBold.ttf); font-weight: 600; font-display: swap; }
-:root {
-  --bg: #0a0a08; --panel: #141411; --line: #25251f; --text: #eef0e3; --dim: #a3a597;
-  --lime: #c8f432; --orange: #ff7a2f; --onlime: #11140a;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.65 "Plex", system-ui, sans-serif; overflow-x: hidden; }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 900; text-transform: uppercase; line-height: .98; margin: 0; letter-spacing: .005em; }
-h1 { font-size: clamp(54px, 9vw, 112px); }
-h2 { font-size: clamp(38px, 5.5vw, 66px); }
-h3 { font-size: 28px; line-height: 1.05; }
-.lime { color: var(--lime); }
-.eyebrow { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--lime); font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-.eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
-p { margin: 0 0 1em; color: var(--dim); }
-
-/* nav */
-nav { position: sticky; top: 0; z-index: 20; background: rgba(10,10,8,.92); border-bottom: 1px solid transparent; transition: border-color .3s; }
-nav.stuck { border-color: var(--line); }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.logo { font-family: "Big Shoulders", sans-serif; font-weight: 900; font-size: 30px; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; }
-.logo { --look: .42; --open: 1; --letters: 1; }
-.logo .eyes { display: inline-flex; margin: 0 .03em; }
-.logo .eyes i { width: .72em; height: .72em; margin: 0 .045em; border-radius: 50%; background: var(--lime); display: grid; place-items: center; transform: scaleY(max(.06, var(--open))); }
-.logo .eyes i::after { content: ""; width: .3em; height: .3em; border-radius: 50%; background: var(--bg); transform: translateX(calc(var(--look) * .209em)); }
-.logo .t { opacity: var(--letters); }
-/* intro, as the app opens */
+<link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<style>/* intro, as the app opens */
 #intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; cursor: pointer; }
 #intro[hidden] { display: none; }
 #intro .logo { font-size: min(17vmin, 11.5vw, 170px); white-space: nowrap; pointer-events: none; }
-.logo span.p { color: var(--lime); margin-left: .25em; }
-.links { display: flex; gap: 26px; align-items: center; font-size: 15px; }
-.links a { text-decoration: none; color: var(--dim); transition: color .2s; }
-.links a:hover { color: var(--text); }
-.links a { white-space: nowrap; }
-/* The full menu needs about 1100px: narrower than that, the links that only jump down this page go. */
-@media (max-width: 1120px) { .links a[href^="#"] { display: none; } }
-.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--lime); color: var(--onlime) !important; font-weight: 600; text-decoration: none; padding: 14px 26px; border-radius: 999px; transition: transform .2s, box-shadow .2s; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 -2px rgba(200,244,50,.25); }
-.btn.ghost { background: transparent; color: var(--text) !important; border: 1px solid #3a3a31; }
-.btn.small { padding: 9px 18px; font-size: 15px; }
-#nav [hidden] { display: none !important; }
-.gplay { display: inline-flex; align-items: center; transition: transform .2s; }
-.gplay:hover { transform: translateY(-2px); }
-.gplay img { height: 50px; width: auto; display: block; }
-.ctas .gplay img { height: 58px; }
-.soon { cursor: default; }
-.soon:hover { transform: none; box-shadow: none; }
-
 /* hero */
 .hero { padding: 64px 0 40px; position: relative; overflow-x: clip; }
 .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 48px; }
@@ -114,23 +63,9 @@ section { padding: 96px 0 0; }
 .ticks li { display: flex; gap: 14px; margin-bottom: 14px; color: #c4c6b8; }
 .ticks li::before { content: "✓"; color: var(--onlime); background: var(--lime); border-radius: 50%; width: 24px; height: 24px; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 14px; margin-top: 2px; }
 
-/* faq */
-details { border-bottom: 1px solid var(--line); padding: 22px 0; }
-summary { cursor: pointer; font-weight: 600; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--lime); font-size: 26px; line-height: 1; transition: transform .25s; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { margin: 14px 0 0; max-width: 760px; }
-
 /* cta + footer */
 .final { text-align: center; padding: 110px 0; }
 .final .ctas { justify-content: center; margin-top: 32px; }
-footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: 15px; color: #7c7e72; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
-footer a { text-decoration: none; margin-right: 22px; }
-footer a:hover { color: var(--text); }
-
-
 /* poster wall */
 .wall { padding: 96px 0 0; overflow: hidden; }
 .wall .row { display: flex; gap: 16px; width: max-content; margin-bottom: 16px; }
@@ -292,73 +227,75 @@ footer a:hover { color: var(--text); }
 .step h3 { margin-bottom: 8px; }
 .step p { font-size: 16px; }
 
-footer .logo { font-size: 24px; margin-bottom: 8px; }
 
 
 /* reveal */
 .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+/* The top of the page is there straight away. */
+.hero .rv { transform: translateY(12px); transition-duration: .35s; transition-delay: 0s; }
+.hero .rv.in { transform: none; }
 .rv.in { opacity: 1; transform: none; }
 .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
 
 @media (max-width: 720px) {
-  .links a:not(.btn) { display: none; }
-  .links { gap: 8px; }
-  .logo { font-size: 26px; }
-  
-  .btn.small { white-space: nowrap; padding: 8px 14px; font-size: 14px; }
   .strip { padding: 28px 22px; }
   .stage .peek { width: 26%; } .stage .peek.a { left: -2%; top: -12%; } .stage .peek.b { right: -2%; }
-  body { font-size: 17px; }
 }
-/* Phones: a smaller logo and buttons, so both buttons fit beside it. */
-@media (max-width: 440px) { nav .logo { font-size: 21px; } nav .links .btn.small { padding: 7px 11px; font-size: 13px; } }
-@media (max-width: 340px) { nav .links .btn.ghost { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rv { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* what needs Pro */
+.tile h3 .tag, .step h3 .tag { vertical-align: middle; margin-left: 6px; }
+.tag { display: inline-block; font: 600 12px/1 "Plex", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--onlime); background: var(--lime); border-radius: 999px; padding: 6px 11px; }
+.tag.free { background: transparent; color: var(--lime); box-shadow: inset 0 0 0 1px #4a5a1a; }
+.trialnote { color: var(--text); font-size: 16px; margin: 18px 0 0; }
+.trialnote b { color: var(--lime); font-weight: 600; }
+/* the two apps */
+.apps2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.apps2 > div { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 36px; display: flex; flex-direction: column; align-items: flex-start; }
+.apps2 h3 { font-size: 38px; margin-bottom: 12px; }
+.apps2 .btn { margin-top: auto; }
+.apps2 ul { margin: 6px 0 26px; }
 </style>
 </head>
 <body>
 <div id="intro" hidden aria-hidden="true"><div class="logo"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></div></div>
+<script>
+// Up before the page is first drawn, so nothing flashes behind it. It always goes, whatever happens later.
+(function () {
+  var el = document.getElementById('intro'), seen = false;
+  try { seen = sessionStorage.getItem('intro') === '1'; } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var logo = el.querySelector('.logo'); logo.style.setProperty('--open', 0); logo.style.setProperty('--letters', 0);
+  el.hidden = false; setTimeout(function () { el.remove(); }, 4000);
+})();
+</script>
 
 <nav id="nav">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Doodcom Player home"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></a>
     <div class="links">
-      <a href="#features">Features</a>
-      <a href="#look">Screenshots</a>
-      <a href="#remote">Remote</a>
-      <a href="#devices">Devices</a>
-      <a href="#faq">Questions</a>
+      <a class="jump" href="#features">Features</a>
+      <a class="jump" href="#look">Screenshots</a>
+      <a class="jump" href="#remote">Remote</a>
+      <a class="jump" href="#faq">Questions</a>
       <a href="/download/">Download</a>
       <a href="/pro/">Pro</a>
+      <a href="/help/">Help</a>
       <a class="btn small ghost" href="/account/#register" data-out>Register</a>
       <a class="btn small" href="/account/" data-out>Sign in</a>
-      <a class="btn small" href="/account/" id="me" hidden></a>
+      <a class="btn small" href="/account/" data-me hidden></a>
+      <a class="btn small keep bar-dl" href="/download/">Download</a>
+      <button class="burger" id="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
     </div>
   </div>
+  <div class="drawer" id="drawer">
+    <a href="/" class="on" aria-current="page">Home</a><a href="/download/">Download</a><a href="/pro/">Doodcom Pro</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/account/" data-out>Sign in</a><a href="/account/#register" data-out>Register</a><a href="/account/" data-me hidden></a>
+  </div>
 </nav>
-<script>
-// Signed in on doodcom.com/account: show the username instead of Register / Sign in.
-(function () {
-  try {
-    for (var key of ['doodcom-main', 'doodcom-hub']) {
-      var s = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key) || 'null');
-      var u = s && (s.user || (s.currentSession && s.currentSession.user));
-      if (!u) continue;
-      var name = (u.user_metadata && u.user_metadata.username) || (u.email || '').split('@')[0];
-      var me = document.getElementById('me');
-      me.textContent = name || 'My account';
-      me.title = 'My account';
-      me.hidden = false;
-      document.querySelectorAll('#nav [data-out]').forEach(function (a) { a.hidden = true; });
-      return;
-    }
-  } catch (e) {}
-})();
-</script>
 
 <header class="hero">
   <div class="wrap">
@@ -371,6 +308,7 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
         <a class="gplay" href="https://play.google.com/store/apps/details?id=com.doodcom.player" target="_blank" rel="noopener"><img src="/img/google-play.png" alt="Get it on Google Play" width="168" height="50"></a>
         <a class="btn ghost" href="#look">See how it looks</a>
       </div>
+      <p class="trialnote rv d3">Free to use, with no adverts. <b>Everything in <a href="/pro/">Doodcom Pro</a> is free for your first 7 days</b>, with no card needed.</p>
       <p class="note rv d3">Doodcom Player doesn't come with any channels, films or series. You add your own playlist from a provider you already use.</p>
     </div>
     <div class="rv d2 stage">
@@ -379,9 +317,9 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
       <div class="tv float">
         <div class="livepill"><i></i>LIVE</div>
         <div class="screen">
-          <video id="promo" autoplay muted loop playsinline preload="auto" poster="/img/home.webp" aria-label="A tour of Doodcom Player: home, live TV, the guide, films, series and the player">
-            <source src="/img/promo.mp4" type="video/mp4">
-            <source src="/img/promo.webm" type="video/webm">
+          <video id="promo" muted loop playsinline preload="none" poster="/img/home.webp" aria-label="A tour of Doodcom Player: home, live TV, the guide, films, series and the player">
+            <source src="/img/promo-small.mp4" type="video/mp4" media="(max-width: 760px)">
+            <source src="/img/promo-wide.mp4" type="video/mp4">
           </video>
         </div>
       </div>
@@ -411,6 +349,7 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
     <div class="head rv">
       <div class="eyebrow">What you get</div>
       <h2>Everything you watch, <span class="lime">in one place.</span></h2>
+      <p style="margin-top:18px">Live TV, the guide, goal alerts and the phone remote are free. Anything marked <span class="tag">Pro</span> is part of <a class="lime" href="/pro/">Doodcom Pro</a>: free for 7 days, then from £1.49 a month.</p>
     </div>
     <div class="bento">
       <div class="tile t-guide rv">
@@ -422,24 +361,24 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
           <div class="r"><div class="ch">105</div><div class="pr"><span style="flex:1.4">Kids Club</span><span class="now" style="flex:1.6">Dust Road</span><span style="flex:1.6">Weather</span></div></div>
           <div class="line"></div>
         </div></div>
-        <h3>Live TV &amp; a real guide</h3>
-        <p>Channels by their logo, a preview that starts as you browse, and a full TV guide of what's on now and next.</p>
+        <h3>Live TV &amp; a real guide <span class="tag free">Free</span></h3>
+        <p>Channels by their logo, a small preview when you press OK, and a full TV guide of what's on now and next.</p>
       </div>
       <div class="tile rv d1">
         <div class="art"><div class="mv" id="mv" aria-hidden="true"><img class="on" src="/img/posters/p5.webp" alt=""><img src="/img/posters/p1.webp" alt=""><img src="/img/posters/p8.webp" alt=""><img src="/img/posters/p7.webp" alt=""></div></div>
-        <h3>Multi-view</h3><p>Several channels at once. Made for match day.</p>
+        <h3>Multi-view <span class="tag">Pro</span></h3><p>Several channels at once. Made for match day.</p>
       </div>
       <div class="tile rv d2">
         <div class="art"><div class="goal" aria-hidden="true"><div class="toast"><b>Goal!</b><span class="score">2 – 1</span><br><small>Riverside v Harbour City · 67'</small></div></div></div>
-        <h3>Goal alerts</h3><p>Live scores and a heads-up while you watch.</p>
+        <h3>Goal alerts <span class="tag free">Free</span></h3><p>Live scores and a heads-up while you watch.</p>
       </div>
       <div class="tile rv">
         <div class="art"><div class="rec" aria-hidden="true"><div><i></i><span id="rec">00:12:34</span></div></div></div>
-        <h3>Recording</h3><p>Record what's on and watch it later.</p>
+        <h3>Recording <span class="tag">Pro</span></h3><p>Record what's on and watch it later.</p>
       </div>
       <div class="tile rv d1">
         <div class="art"><div class="prof" aria-hidden="true"><span>A</span><span>J</span><span>M</span><span>+</span><em>🔒 Kids' profile behind a PIN</em></div></div>
-        <h3>Profiles</h3><p>Everyone gets their own space and favourites.</p>
+        <h3>Profiles <span class="tag">Pro</span></h3><p>Everyone gets their own space and favourites.</p>
       </div>
       <div class="tile t-catch rv">
         <div class="art"><div class="cu" aria-hidden="true">
@@ -447,11 +386,11 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
           <div class="track"><div class="fill"></div><div class="knob"></div><span class="live">LIVE</span></div>
           <div class="chips"><span>◀◀ Back 30 min</span><span>Start from the beginning</span><span>Pause live TV</span></div>
         </div></div>
-        <h3>Catch-up</h3><p>Missed the start? Go back and watch, on channels your provider records.</p>
+        <h3>Catch-up <span class="tag">Pro</span></h3><p>Missed the start? Go back and watch, on channels your provider records.</p>
       </div>
       <div class="tile t-films rv d1">
         <div class="art"><div class="fan" aria-hidden="true"><img src="/img/posters/p4.webp" alt=""><img src="/img/posters/p6.webp" alt=""><img src="/img/posters/p1.webp" alt=""><img src="/img/posters/p10.webp" alt=""><img src="/img/posters/p12.webp" alt=""></div></div>
-        <h3>Films &amp; series</h3><p>Posters, plots, ratings and trailers, and it remembers where you stopped.</p>
+        <h3>Films &amp; series <span class="tag">Pro</span></h3><p>Posters, plots, ratings and trailers, and it remembers where you stopped.</p>
       </div>
     </div>
   </div>
@@ -524,6 +463,26 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
   </div>
 </section>
 
+<section id="apps">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Two apps</div><h2>Player <span class="lime">or Hub?</span></h2></div>
+    <div class="apps2 rv">
+      <div>
+        <h3>Doodcom Player</h3>
+        <p>For your own IPTV playlist.</p>
+        <ul class="ticks"><li>Live TV, the guide and sport</li><li>Films and series from your playlist</li><li>On Google Play and from this site</li></ul>
+        <a class="btn" href="/download/">Get Doodcom Player</a>
+      </div>
+      <div>
+        <h3>Doodcom <span class="lime">Hub</span></h3>
+        <p>Everything in Doodcom Player, plus Stream.</p>
+        <ul class="ticks"><li>Films and series from add-ons you choose</li><li>Works with Trakt, Simkl and your own debrid account</li><li>From this site only</li></ul>
+        <a class="btn ghost" href="/download/">Get Doodcom Hub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="devices">
   <div class="wrap">
     <div class="head rv">
@@ -531,7 +490,7 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
       <h2>The screens <span class="lime">you own.</span></h2>
     </div>
     <div class="devs rv">
-      <span>Android TV</span><span>Fire TV sticks</span><span>Formuler &amp; set-top boxes</span><span>NVIDIA Shield</span><span>Android phones</span><span>Android tablets</span>
+      <span>Android TV</span><span>Fire TV sticks</span><span>Formuler &amp; set-top boxes</span><span>NVIDIA Shield</span><span>Android phones</span><span>Android tablets</span><span>Linux PCs</span>
     </div>
   </div>
 </section>
@@ -559,11 +518,11 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
     <div class="head rv"><div class="eyebrow">Questions</div><h2>Good to know.</h2></div>
     <div class="rv">
       <details><summary>Does it come with channels?</summary><p>No. Doodcom Player is a media player only. You add the playlist (Xtream Codes or M3U) from a provider you already use. Please only add playlists you have the right to watch.</p></details>
-      <details><summary>How much does it cost?</summary><p>Doodcom Player is free to download and use, with no adverts. <a class="lime" href="/pro/">Doodcom Pro</a> adds films and series, catch-up, recording, multi-view and more for £1.49 a month, £5.99 a year or £19.99 once.</p></details>
-      <details><summary>Do I need an account?</summary><p>No. An account is optional and only used to bring your setup to your other devices. Without one, everything stays on your device.</p></details>
+      <details><summary>How much does it cost?</summary><p>Doodcom Player is free to download and use, with no adverts. <a class="lime" href="/pro/">Doodcom Pro</a> adds films and series, catch-up, recording, multi-view and more. All of it is free for your first 7 days, with no card needed. After that Pro is £1.49 a month, £5.99 a year or £19.99 once, and live TV and the guide stay free.</p></details>
+      <details><summary>Do I need an account?</summary><p>Not to watch. You need a free account to buy Pro, and to bring your setup to your other devices, which is part of Pro. Without an account, everything stays on your device.</p></details>
       <details><summary>Which devices does it work on?</summary><p>Android TV boxes, Fire TV sticks, Formuler boxes, the NVIDIA Shield, Android phones and tablets, and Linux PCs.</p></details>
       <details><summary>How do I delete my account?</summary><p>In the app go to Settings, then Account, then Delete account. You can also follow the steps on the <a class="lime" href="/delete-account/">delete account page</a>.</p></details>
-      <details><summary>I need help.</summary><p>Email <a class="lime" href="mailto:support@doodcom.com">support@doodcom.com</a> and we'll get back to you. You can also ask on <a class="lime" href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">our Reddit page</a>.</p></details>
+      <details><summary>I need help.</summary><p>Start with the <a class="lime" href="/help/">Help page</a>. You can also email <a class="lime" href="mailto:support@doodcom.com">support@doodcom.com</a> and we'll get back to you, or ask on <a class="lime" href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">our Reddit page</a>.</p></details>
     </div>
   </div>
 </section>
@@ -576,7 +535,7 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
 <footer>
   <div class="wrap">
     <div><a class="logo" href="/" aria-label="Doodcom Player home"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></a><div>© 2026 Doodcom, United Kingdom</div></div>
-    <div><a href="/download/">Download</a><a href="/pro/">Pro</a><a href="/account/">My account</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">Reddit</a><a href="mailto:support@doodcom.com">support@doodcom.com</a></div>
+    <div><a href="/download/">Download</a><a href="/pro/">Pro</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/account/">My account</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">Reddit</a><a href="mailto:support@doodcom.com">support@doodcom.com</a></div>
   </div>
   <div class="wrap" style="margin-top:14px"><div style="font-size:13px">Doodcom Player is a media player only and provides no content. Google Play is a trademark of Google LLC.</div></div>
 </footer>
@@ -586,13 +545,9 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function inOut(x) { x = clamp(x); return x * x * (3 - 2 * x); }
   function out(x) { x = clamp(x); return 1 - (1 - x) * (1 - x); }
-  function introLook(t) {
-    function go(a, b, f, to) { return f + (to - f) * inOut((t - a) / (b - a)); }
-    if (t < .14) return 0; if (t < .26) return go(.14, .26, 0, -.45); if (t < .40) return go(.26, .40, -.45, .45);
-    if (t < .46) return go(.40, .46, .45, .42); if (t < .60) return .42; if (t < .70) return go(.60, .70, .42, -.45);
-    if (t < .82) return go(.70, .82, -.45, .45); if (t < .87) return go(.82, .87, .45, .42); return .42;
-  }
-  function introOpen(t) { if (t < .45) return out((t - .03) / .09); var d = Math.abs(t - .53); return d >= .03 ? 1 : d / .03; }
+  // The opening takes about a second: the eyes open, glance across, and the name appears.
+  function introLook(t) { return t < .22 ? -.45 * inOut(t / .22) : -.45 + .87 * inOut((t - .30) / .34); }
+  function introOpen(t) { return out(t / .16); }
   function logoLook(t) {
     function go(a, b, f, to) { return f + (to - f) * inOut((t - a) / (b - a)); }
     if (t < .18) return .42; if (t < .32) return go(.18, .32, .42, -.45); if (t < .55) return -.45; if (t < .69) return go(.55, .69, -.45, .42); return .42;
@@ -620,21 +575,22 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
     if (calm || seen || !el) { if (el) el.remove(); go(); return; }
     el.hidden = false;
     var logo = el.querySelector('.logo'), t0 = performance.now(), done = false;
-    function finish() { if (done) return; done = true; el.remove(); document.documentElement.style.overflow = ''; go(); }
+    var shown = false;
+    function show() { if (!shown) { shown = true; go(); } }  // the page comes up as the cover fades
+    function finish() { if (done) return; done = true; el.remove(); document.documentElement.style.overflow = ''; show(); }
     document.documentElement.style.overflow = 'hidden';
     el.addEventListener('click', finish);
-    setTimeout(finish, 3400);  // animation frames stop in a background tab; never leave the cover up
+    setTimeout(finish, 1500);  // animation frames stop in a background tab; never leave the cover up
     addEventListener('keydown', finish, { once: true });
     (function frame(now) {
       if (done) return;
-      var t = Math.min(1, (now - t0) / 3000);
-      set(logo, introLook(t), introOpen(t), out((t - .24) / .22));
-      el.style.opacity = 1 - (t < .9 ? 0 : (t - .9) / .1) ** 2;
+      var t = Math.min(1, (now - t0) / 1100);
+      set(logo, introLook(t), introOpen(t), out((t - .34) / .26));
+      el.style.opacity = 1 - (t < .8 ? 0 : (t - .8) / .2) ** 2;
+      if (t >= .72) show();
       if (t >= 1) finish(); else requestAnimationFrame(frame);
     })(t0);
   }
-  var nav = document.getElementById('nav');
-  addEventListener('scroll', function () { nav.classList.toggle('stuck', scrollY > 10); }, { passive: true });
 
   var els = document.querySelectorAll('.rv');
   afterIntro(function () {
@@ -647,7 +603,12 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
   });
 
   var promo = document.getElementById('promo');
-  if (promo && calm) { promo.removeAttribute('autoplay'); promo.pause(); promo.controls = true; }
+  // The tour starts once the page itself is ready, and only then downloads.
+  if (promo && calm) promo.controls = true;
+  else if (promo) {
+    var tour = function () { var p = promo.play(); if (p) p.catch(function () { promo.controls = true; }); };
+    if (document.readyState === 'complete') tour(); else addEventListener('load', tour);
+  }
 
 
   var caps = [
@@ -655,7 +616,7 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
     ['See what\'s on, all night.', 'A clear grid by channel and time, filtered by category. Pick a programme and press OK.', ['Now and next at a glance', 'Categories and favourites', 'Catch-up where your provider offers it']],
     ['Shelves of things to watch.', 'Posters, ratings and plots, searchable across everything. Even a huge playlist stays quick.', ['Ratings and trailers', 'Remembers your place', 'Search the whole catalogue']],
     ['Every episode, in order.', 'Seasons and episodes laid out clearly, with the next one ready when you finish.', ['Next episode, ready to go', 'Watched episodes ticked off', 'Seasons at a glance']],
-    ['Make it yours, everywhere.', 'Eleven colours and five backgrounds. A free Doodcom account brings your setup to every device, if you want one.', ['Optional account, delete any time', 'Playlists and favourites sync', 'Works fine without one']]
+    ['Make it yours, everywhere.', 'Eleven colours and five backgrounds. With Pro, a Doodcom account brings your setup to all your devices.', ['Eleven colours to choose from', 'Playlists and favourites sync with Pro', 'Works fine without an account']]
   ];
   var tabs = document.querySelectorAll('#tabs button'), views = document.querySelectorAll('#view img'),
       cap = document.getElementById('cap'), bar = document.getElementById('bar'), cur = 0, auto = true, timer;
@@ -701,5 +662,6 @@ footer .logo { font-size: 24px; margin-bottom: 8px; }
   }
 })();
 </script>
+<script src="/site.js"></script>
 </body>
 </html>

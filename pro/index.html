@@ -4,87 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doodcom Pro</title>
-<meta name="description" content="Doodcom Pro: films and series, catch-up, recording, multi-view and more in Doodcom Player and Doodcom Hub. £1.49 a month, £5.99 a year or £19.99 once.">
-<style>
-  :root { --bg: #0d0d0b; --panel: #171713; --stroke: #2b2a24; --text: #e9e6dc; --dim: #a7a397; --accent: #c8f53a; --on-accent: #12140a; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
-  main { max-width: 960px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font-size: 38px; line-height: 1.15; margin: 0 0 8px; }
-  h2 { font-size: 24px; margin: 40px 0 10px; }
-  p, li { color: var(--text); }
-  .dim { color: var(--dim); }
-  a { color: var(--accent); }
-  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 26px; }
-  .plan { background: var(--panel); border: 1px solid var(--stroke); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; }
-  .plan.best { border-color: var(--accent); }
-  .tag { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
-  .price { font-size: 34px; font-weight: 800; margin: 4px 0; }
-  .per { color: var(--dim); }
-  .btn { display: block; text-align: center; margin-top: auto; padding: 12px 18px; border-radius: 999px; font-weight: 700;
-         text-decoration: none; background: var(--accent); color: var(--on-accent); }
-  .btn.soon { background: transparent; color: var(--dim); border: 1px solid var(--stroke); cursor: default; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 24px; padding-left: 20px; }
-  .note { margin-top: 14px; }
-</style>
+<meta name="description" content="Doodcom Pro: films and series, catch-up, recording, multi-view and more in Doodcom Player and Doodcom Hub. Free for 7 days, then £1.49 a month, £5.99 a year or £19.99 once.">
+<meta name="theme-color" content="#0a0a08">
+<meta property="og:title" content="Doodcom Pro">
+<meta property="og:description" content="Doodcom Pro: films and series, catch-up, recording, multi-view and more in Doodcom Player and Doodcom Hub. Free for 7 days, then £1.49 a month, £5.99 a year or £19.99 once.">
+<meta property="og:image" content="https://doodcom.com/img/share.jpg">
+<meta property="og:url" content="https://doodcom.com/pro/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://doodcom.com/pro/">
+<link rel="icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<main>
-<h1>Doodcom Pro</h1>
-<p class="dim">Doodcom Player and Doodcom Hub are free, with no adverts. Pro adds everything below, on up to
-five of your devices signed in to your Doodcom account.</p>
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Doodcom Player home"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></a>
+    <div class="links">
+      <a class="jump" href="/#features">Features</a>
+      <a class="jump" href="/#look">Screenshots</a>
+      <a class="jump" href="/#remote">Remote</a>
+      <a class="jump" href="/#faq">Questions</a>
+      <a href="/download/">Download</a>
+      <a href="/pro/" class="on" aria-current="page">Pro</a>
+      <a href="/help/">Help</a>
+      <a class="btn small ghost" href="/account/#register" data-out>Register</a>
+      <a class="btn small" href="/account/" data-out>Sign in</a>
+      <a class="btn small" href="/account/" data-me hidden></a>
+      <a class="btn small keep bar-dl" href="/download/">Download</a>
+      <button class="burger" id="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="/">Home</a><a href="/download/">Download</a><a href="/pro/" class="on" aria-current="page">Doodcom Pro</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/account/" data-out>Sign in</a><a href="/account/#register" data-out>Register</a><a href="/account/" data-me hidden></a>
+  </div>
+</nav>
+<main class="page">
+<div class="eyebrow">Try it free for 7 days</div>
+<h1>Doodcom <span class="lime">Pro.</span></h1>
+<p class="lead">Doodcom Player and Doodcom Hub are free, with no adverts. Pro adds everything below, on up to five of your devices signed in to your Doodcom account.</p>
+<div class="trial"><p><strong>Your first 7 days are free.</strong> Pro switches on by itself the first time you open the app online. There's nothing to pay and no card to enter, and nothing is charged when it ends. After that, live TV and the guide stay free.</p></div>
 
-<div class="plans">
-  <section class="plan">
-    <h2 style="margin:0">Monthly</h2>
+<div class="cards">
+  <section class="card">
+    <h2>Monthly</h2>
     <div class="price">£1.49</div>
-    <div class="per">a month, cancel any time</div>
-    <p></p>
-    <a class="btn" href="/account/?buy=month">Get monthly</a>
+    <p class="dim">a month, cancel any time</p>
+    <a class="btn" style="margin-top:auto" href="/account/?buy=month">Get monthly</a>
   </section>
-  <section class="plan best">
-    <span class="tag">Best value</span>
-    <h2 style="margin:0">Yearly</h2>
+  <section class="card best">
+    <h2>Yearly <span class="tag" style="vertical-align:middle">Best value</span></h2>
     <div class="price">£5.99</div>
-    <div class="per">a year, about 50p a month</div>
-    <p></p>
-    <a class="btn" href="/account/?buy=year">Get yearly</a>
+    <p class="dim">a year, about 50p a month</p>
+    <a class="btn" style="margin-top:auto" href="/account/?buy=year">Get yearly</a>
   </section>
-  <section class="plan">
-    <h2 style="margin:0">Lifetime</h2>
+  <section class="card">
+    <h2>Lifetime</h2>
     <div class="price">£19.99</div>
-    <div class="per">once, yours for good</div>
-    <p></p>
-    <a class="btn" href="/account/?buy=lifetime">Get lifetime</a>
+    <p class="dim">once, yours for good</p>
+    <a class="btn" style="margin-top:auto" href="/account/?buy=lifetime">Get lifetime</a>
   </section>
 </div>
-<p class="dim note">UK prices including VAT. In other countries Google Play and this shop show your local price before you pay.</p>
+<p class="dim" style="margin-top:16px;font-size:15px">UK prices including VAT. In other countries Google Play and this shop show your local price before you pay.</p>
 
-<h2>What Pro adds</h2>
-<ul class="features">
-  <li><strong>Films and series</strong> from your playlist, with posters, plots and carry on where you left off</li>
-  <li><strong>Catch-up</strong>: go back to programmes you missed, on channels your provider records</li>
-  <li><strong>Recording</strong>: record what you're watching, from the guide, or every episode of a series</li>
-  <li><strong>Multi-view</strong>: up to four channels at once</li>
-  <li><strong>More than one playlist</strong>, and switching between them</li>
-  <li><strong>Profiles</strong> for everyone at home, with kids restrictions</li>
-  <li><strong>Backup and restore</strong> of your whole setup</li>
-  <li><strong>Your setup on every device</strong>: playlists, favourites and where you stopped</li>
-</ul>
-<p class="dim">Free for everyone, Pro or not: live TV with the full guide, favourites, football scores and goal
-alerts, and your phone as a remote.</p>
+<div class="cards two" style="margin-top:44px">
+  <section class="card best">
+    <h2>With Pro</h2>
+    <ul>
+      <li><strong>Films and series</strong> from your playlist, with posters, plots and carry on where you left off</li>
+      <li><strong>Catch-up</strong>: go back to programmes you missed, on channels your provider records</li>
+      <li><strong>Recording</strong>: record what you're watching, from the guide, or every episode of a series</li>
+      <li><strong>Multi-view</strong>: up to four channels at once</li>
+      <li><strong>More than one playlist</strong>, and switching between them</li>
+      <li><strong>Profiles</strong> for everyone at home, with kids restrictions</li>
+      <li><strong>Backup and restore</strong> of your whole setup</li>
+      <li><strong>Your setup on every device</strong>: playlists, favourites and where you stopped</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Free for everyone</h2>
+    <ul>
+      <li><strong>Live TV</strong> with the full guide</li>
+      <li><strong>Favourites</strong></li>
+      <li><strong>Football scores</strong> and goal alerts</li>
+      <li><strong>Your phone as a remote</strong></li>
+      <li><strong>No adverts</strong></li>
+    </ul>
+    <a class="btn ghost" style="margin-top:auto" href="/download/">Download free</a>
+  </section>
+</div>
 
 <h2>Where to buy</h2>
 <ul>
   <li><strong>Doodcom Player from Google Play:</strong> in the app, through Google Play.</li>
   <li><strong>Doodcom Player or Hub from <a href="/download/">doodcom.com/download</a>:</strong> here. You pay on Stripe's secure page: Stripe sells Pro to you on our behalf, sends the receipt and handles VAT.</li>
 </ul>
-<p>Pro belongs to your <a href="/account/">Doodcom account</a>, so it works on all your devices and you can
-manage them at doodcom.com/account. If Pro ends, everything you've set up stays: only the Pro features stop.</p>
-
-<p class="dim" style="margin-top:32px"><a href="/terms/">Terms and refunds</a> · <a href="/privacy/">Privacy policy</a> ·
-<a href="mailto:support@doodcom.com">support@doodcom.com</a> ·
-<a href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">Join us on Reddit</a></p>
+<p>Pro belongs to your <a href="/account/">Doodcom account</a>, so it works on all your devices and you can manage them at doodcom.com/account. If Pro ends, everything you've set up stays: only the Pro features stop. See the <a href="/terms/">terms and refunds</a>.</p>
 </main>
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="/" aria-label="Doodcom Player home"><span class="t">D</span><span class="eyes"><i></i><i></i></span><span class="t">DCOM</span><span class="p t">PLAYER</span></a><div>© 2026 Doodcom, United Kingdom</div></div>
+    <div><a href="/download/">Download</a><a href="/pro/">Pro</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/account/">My account</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/delete-account/">Delete account</a><a href="https://www.reddit.com/r/DoodcomPlayer/" target="_blank" rel="noopener">Reddit</a><a href="mailto:support@doodcom.com">support@doodcom.com</a></div>
+  </div>
+  <div class="wrap" style="margin-top:14px"><div style="font-size:13px">Doodcom Player is a media player only and provides no content. Google Play is a trademark of Google LLC.</div></div>
+</footer>
+<script src="/site.js"></script>
 </body>
 </html>
