@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Reports are written by anyone who sends one, so this page runs no script but its own, talks to
+     nothing but Doodcom's server, and shows everything in a report as plain text. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://bypxzoyyrcirzsrmxjmj.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Doodcom admin</title>
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="logo" href="/" aria-label="Doodcom home"><span>D</span><span class="eyes"><i></i><i></i></span><span>DCOM</span><span class="p">ADMIN</span></a>
+    <div class="who" id="who" hidden><span id="who-email"></span><button class="soft" id="signout">Sign out</button></div>
+  </div>
+
+  <section id="signin" class="card narrow" hidden>
+    <h1>Sign in</h1>
+    <p class="note">With the Doodcom account that looks after the apps.</p>
+    <form id="signin-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <label class="check"><input id="keep" type="checkbox" checked> Keep me signed in on this computer for 30 days</label>
+      <button class="main" id="signin-go">Sign in</button>
+    </form>
+    <p class="msg bad" id="signin-msg" role="alert" hidden></p>
+  </section>
+
+  <section id="refused" class="card narrow" hidden>
+    <h1>No way in</h1>
+    <p class="note" id="refused-why"></p>
+  </section>
+
+  <section id="reports" hidden>
+    <div class="head">
+      <h1>Problem <span class="lime">reports</span></h1>
+      <button class="soft" id="refresh">Refresh</button>
+    </div>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Which reports">
+        <button data-show="open" aria-pressed="true">To look at <b id="count-open"></b></button>
+        <button data-show="done" aria-pressed="false">Sorted <b id="count-done"></b></button>
+        <button data-show="all" aria-pressed="false">All <b id="count-all"></b></button>
+      </div>
+      <input id="search" type="search" placeholder="Report number, device, version or words" aria-label="Search the reports">
+    </div>
+    <p class="msg bad" id="list-msg" role="alert" hidden></p>
+    <div class="split">
+      <div id="list" aria-label="Reports"></div>
+      <article id="report" class="card" aria-live="polite">
+        <p class="note" id="pick">Choose a report to read it.</p>
+        <div id="open" hidden>
+          <div class="head">
+            <h2 id="r-code"></h2>
+            <button id="r-done" class="main"></button>
+          </div>
+          <dl id="r-facts"></dl>
+          <h3>What they said</h3>
+          <p id="r-words"></p>
+          <h3><label for="r-note">Your note</label></h3>
+          <textarea id="r-note" rows="3" maxlength="4000" placeholder="What it turned out to be, or what to do next"></textarea>
+          <div class="save"><button class="soft" id="r-save">Save note</button><span class="note" id="r-saved" role="status"></span></div>
+          <div class="head log">
+            <h3>What the app noted down</h3>
+            <div><button class="soft" id="r-copy">Copy</button> <button class="soft" id="r-end">Go to the end</button></div>
+          </div>
+          <div class="tools">
+            <input id="r-find" type="search" placeholder="Show only lines with…" aria-label="Show only log lines with these words">
+            <label class="check"><input id="r-trouble" type="checkbox"> Only lines that look like trouble</label>
+          </div>
+          <p class="note" id="r-lines"></p>
+          <pre id="r-log" tabindex="0"></pre>
+        </div>
+      </article>
+    </div>
+  </section>
+  <noscript><p class="note">This page needs JavaScript.</p></noscript>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
