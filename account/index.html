@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<!-- The forms are sent by the script below, never by the browser itself: if the script couldn't
+     load, that would put the password in the page's address. -->
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>My account · Doodcom</title>
 <link rel="icon" href="/img/icon.png">
 <style>
@@ -39,7 +42,7 @@ button:disabled { opacity: .5; cursor: default; }
 .msg.bad { background: rgba(255,107,90,.12); color: #ffb4aa; }
 .plan { font-family: "Big Shoulders", sans-serif; font-weight: 900; font-size: 30px; text-transform: uppercase; }
 .lime { color: var(--lime); }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .home { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid #3a3a31; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
 .home:hover { border-color: var(--lime); }
 .card.ask { border-color: var(--lime); }
@@ -60,16 +63,19 @@ footer a { color: #7c7e72; margin-right: 16px; }
   <h1>My <span class="lime">account</span></h1>
   <p class="note" id="lead">Sign in, or create a free Doodcom account. It's the same account you use in the Doodcom apps.</p>
 
-  <!-- Signed out -->
+  <div id="broken" class="msg bad" role="alert" hidden>Signing in couldn't load. Check your connection, turn off any ad blocker for doodcom.com, then reload this page.</div>
+  <noscript><div class="msg bad">Signing in needs JavaScript. Turn it on for doodcom.com, then reload this page.</div></noscript>
+
+  <!-- Signed out. The buttons work once the script is ready (see "form" there). -->
   <section class="card" id="signin">
     <h2>Sign in</h2>
-    <form id="signin-form">
+    <form id="signin-form" method="post">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" autocomplete="username" required>
       <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
       <label class="check"><input id="remember" type="checkbox" checked> Keep me signed in for 30 days</label>
-      <button class="main" type="submit">Sign in</button>
+      <button class="main" type="submit" disabled>Sign in</button>
       <button class="soft" type="button" id="forgot">Forgot password?</button>
     </form>
     <div id="signin-msg" class="msg" hidden></div>
@@ -79,7 +85,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
   <!-- New account -->
   <section class="card" id="register" hidden>
     <h2>Create a free account</h2>
-    <form id="register-form">
+    <form id="register-form" method="post">
       <label for="reg-name">Username (2 to 20 letters or numbers; it can't be changed later)</label>
       <input id="reg-name" autocomplete="nickname" maxlength="20" pattern="[A-Za-z0-9 _.\-]{2,20}" required>
       <label for="reg-email">Email</label>
@@ -90,7 +96,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
       <input id="reg-password" type="password" autocomplete="new-password" minlength="6" required>
       <label for="reg-password2">Confirm password</label>
       <input id="reg-password2" type="password" autocomplete="new-password" minlength="6" required>
-      <button class="main" type="submit">Create account</button>
+      <button class="main" type="submit" disabled>Create account</button>
     </form>
     <div id="register-msg" class="msg" hidden></div>
     <p class="note" style="margin:18px 0 0">Already have one? <a href="#signin" id="to-signin">Sign in</a>. Use the same email and password in the Doodcom apps: Settings, then Sync.</p>
@@ -99,13 +105,13 @@ footer a { color: #7c7e72; margin-right: 16px; }
   <!-- Forgotten password: a code by email, then a new password -->
   <section class="card" id="reset" hidden>
     <h2>Reset your password</h2>
-    <form id="reset-ask">
+    <form id="reset-ask" method="post">
       <label for="reset-email">Email</label>
       <input id="reset-email" type="email" autocomplete="email" required>
-      <button class="main" type="submit">Email me a code</button>
+      <button class="main" type="submit" disabled>Email me a code</button>
       <button class="soft" type="button">Back</button>
     </form>
-    <form id="reset-set" hidden>
+    <form id="reset-set" method="post" hidden>
       <p class="note">We've emailed you a code. It may take a minute; check your junk folder too.</p>
       <label for="reset-code">Code</label>
       <input id="reset-code" inputmode="numeric" autocomplete="one-time-code" required>
@@ -113,7 +119,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
       <input id="reset-password" type="password" autocomplete="new-password" minlength="6" required>
       <label for="reset-password2">Confirm new password</label>
       <input id="reset-password2" type="password" autocomplete="new-password" minlength="6" required>
-      <button class="main" type="submit">Set new password</button>
+      <button class="main" type="submit" disabled>Set new password</button>
     </form>
     <div id="reset-msg" class="msg" hidden></div>
   </section>
@@ -124,10 +130,10 @@ footer a { color: #7c7e72; margin-right: 16px; }
     <section class="card ask" id="ask-name" hidden>
       <h2>Choose a username</h2>
       <p class="note" style="margin:0">This is the name shown on doodcom.com when you're signed in. Choose carefully: it can't be changed later. You still sign in with your email.</p>
-      <form id="ask-form">
+      <form id="ask-form" method="post">
         <label for="ask-input">Username (2 to 20 letters or numbers)</label>
         <input id="ask-input" autocomplete="nickname" maxlength="20" pattern="[A-Za-z0-9 _.\-]{2,20}" required>
-        <button class="main" type="submit">Save username</button>
+        <button class="main" type="submit" disabled>Save username</button>
       </form>
       <div id="ask-msg" class="msg" hidden></div>
     </section>
@@ -157,10 +163,10 @@ footer a { color: #7c7e72; margin-right: 16px; }
     <section class="card" id="redeem-card">
       <h2>Redeem a code</h2>
       <p class="note">Been given a Doodcom code? It adds Pro to this account, for all your devices.</p>
-      <form id="redeem-form">
+      <form id="redeem-form" method="post">
         <label for="redeem-code">Code</label>
         <input id="redeem-code" placeholder="DOOD-ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-        <button class="main" type="submit">Redeem</button>
+        <button class="main" type="submit" disabled>Redeem</button>
       </form>
       <div id="redeem-msg" class="msg" hidden></div>
     </section>
@@ -175,28 +181,28 @@ footer a { color: #7c7e72; margin-right: 16px; }
 
     <section class="card">
       <h2>Change password</h2>
-      <form id="pw-form">
+      <form id="pw-form" method="post">
         <label for="pw-current">Current password</label>
         <input id="pw-current" type="password" autocomplete="current-password" required>
         <label for="new-password">New password (at least 6 characters)</label>
         <input id="new-password" type="password" autocomplete="new-password" minlength="6" required>
         <label for="new-password2">Confirm new password</label>
         <input id="new-password2" type="password" autocomplete="new-password" minlength="6" required>
-        <button class="main" type="submit">Change password</button>
+        <button class="main" type="submit" disabled>Change password</button>
       </form>
       <div id="pw-msg" class="msg" hidden></div>
     </section>
 
     <section class="card">
       <h2>Change email</h2>
-      <form id="email-form">
+      <form id="email-form" method="post">
         <label for="email-current">Current password</label>
         <input id="email-current" type="password" autocomplete="current-password" required>
         <label for="new-email">New email</label>
         <input id="new-email" type="email" autocomplete="email" required>
         <label for="new-email2">Confirm new email</label>
         <input id="new-email2" type="email" autocomplete="off" required>
-        <button class="main" type="submit">Change email</button>
+        <button class="main" type="submit" disabled>Change email</button>
       </form>
       <div id="email-msg" class="msg" hidden></div>
     </section>
@@ -216,9 +222,11 @@ footer a { color: #7c7e72; margin-right: 16px; }
   <footer><a href="/">Doodcom Player</a><a href="/privacy/">Privacy</a><a href="mailto:support@doodcom.com">support@doodcom.com</a></footer>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<!-- The published file itself, not jsdelivr's own ".min.js" of it, so its fingerprint can be checked. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=" crossorigin="anonymous"></script>
 <script>
 (function () {
+  if (!window.supabase) { document.getElementById('broken').hidden = false; return; }
   // The public address and key every Doodcom app ships with: on their own they can only sign in,
   // and the server keeps each account to its own data.
   var URL_ = 'https://bypxzoyyrcirzsrmxjmj.supabase.co', KEY = 'sb_publishable_S3Tgb-hHsJ4j2GQ4qTjYnA_qlL1j4w0';
@@ -263,6 +271,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
   var query = new URLSearchParams(location.search);
   var BUY = ['month', 'year', 'lifetime'].indexOf(query.get('buy')) >= 0 ? query.get('buy') : null;
   var THANKS = query.get('pro') === 'thanks', waited = 0;
+  var BOUGHT = ['month', 'year', 'lifetime'].indexOf(query.get('plan')) >= 0 ? query.get('plan') : null;
   async function shop(plan) {
     var session = (await clients.main.auth.getSession()).data.session;
     var r = await fetch(URL_ + '/functions/v1/stripe-pro', {
@@ -285,6 +294,18 @@ footer a { color: #7c7e72; margin-right: 16px; }
     el.hidden = !text;
     el.classList.toggle('bad', !!bad);
   }
+  // Every form is sent through here. Its button is off until this has run, and while a send is under
+  // way; [work] reads the boxes once, before it waits for anything.
+  function form(id, msg, work) {
+    var el = $(id), button = el.querySelector('[type=submit]');
+    el.onsubmit = async function (e) {
+      e.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      try { await work(); } catch (err) { say(msg, words(err), true); } finally { button.disabled = false; }
+    };
+    button.disabled = false;
+  }
   function words(error) {
     var m = (error && (error.message || error.error)) || 'Something went wrong. Try again in a moment.';
     if (/invalid login credentials/i.test(m)) return 'That email and password don\'t match.';
@@ -302,6 +323,20 @@ footer a { color: #7c7e72; margin-right: 16px; }
     return n || (user && user.email ? user.email.split('@')[0] : '');
   }
   var NAME_OK = /^[A-Za-z0-9 _.\-]{2,20}$/;
+
+  // Whose account is on the page. Nothing typed or shown for one is left there for the next.
+  var shownFor = null, turn = 0;
+  function belongsTo(id) {
+    if (id === shownFor) return;
+    shownFor = id;
+    turn++;
+    document.querySelectorAll('form').forEach(function (f) { f.reset(); });
+    ['delete-current', 'confirm-delete'].forEach(function (i) { $(i).value = ''; });
+    $('delete').disabled = true;
+    ['ask-msg', 'plan-msg', 'redeem-msg', 'devices-msg', 'pw-msg', 'email-msg', 'delete-msg', 'reset-msg', 'register-msg'].forEach(function (i) { say(i, ''); });
+    ['who', 'who-name', 'plan', 'plan-note', 'plan-manage', 'devices', 'removals', 'admin-note'].forEach(function (i) { $(i).textContent = ''; });
+    $('admin-card').hidden = true;
+  }
 
   function show(signedIn) {
     $('signin').hidden = signedIn;
@@ -361,18 +396,48 @@ footer a { color: #7c7e72; margin-right: 16px; }
   }
 
   // The way in to doodcom.com/admin, for an account the server lets read the problem reports.
-  async function admin() {
+  async function admin(stale) {
     var may = await clients.main.rpc('is_report_reader');
-    if (may.error || may.data !== true) return;
+    if (may.error || may.data !== true || stale()) return;
     var open = await clients.main.from('problem_reports').select('id', { count: 'exact', head: true }).is('done_at', null);
+    if (stale()) return;
     $('admin-note').textContent = (open.error || open.count == null ? '' : open.count === 0 ? 'Nothing new to look at. ' : open.count + ' to look at. ')
       + 'Sent from the apps with "Report a problem". Only your account can see this.';
     $('admin-card').hidden = false;
   }
 
+  var LENGTH = { month: 'monthly', year: 'yearly' };
+  function sourceOf(p) { return /^pro_/.test(p.product) ? 'play' : /^stripe_/.test(p.product) ? 'stripe' : null; }
+  function renews(p) { return /^(pro|stripe)_(month|year)$/.test(p.product); }
+
+  /// The plan as the apps count it (lifetime first, then whichever runs longest), and how to manage
+  /// each one that renews, even when another plan runs longer.
+  function drawPlan(current) {
+    var best = current.find(function (p) { return !p.expires; })
+      || current.slice().sort(function (a, b) { return new Date(b.expires) - new Date(a.expires); })[0];
+    var manage = $('plan-manage');
+    manage.textContent = '';
+    if (!best) {
+      $('plan').textContent = 'Free';
+      $('plan-note').innerHTML = 'Live TV and the TV guide are free. Pro adds films and series, catch-up, recording and more in Doodcom Player and Doodcom Hub: <a href="/pro/">get Pro</a>.';
+    } else {
+      $('plan').textContent = !best.expires ? 'Pro · lifetime' : best.product === 'code' ? 'Pro · from a code' : 'Pro · ' + (LENGTH[best.tier] || 'monthly');
+      $('plan-note').textContent = !best.expires ? 'Yours for good. Thank you!'
+        : (best.product === 'code' ? 'Until ' : 'Paid up until ') + date(best.expires) + '.';
+      current.filter(renews).forEach(function (p) {
+        var line = document.createElement('span');
+        line.style.display = 'block';
+        line.innerHTML = (p === best ? '' : 'You also have a ' + (LENGTH[p.tier] || 'monthly') + ' plan, paid up until ' + date(p.expires) + '. ') + MANAGE[sourceOf(p)];
+        manage.appendChild(line);
+      });
+    }
+    manage.hidden = !manage.firstChild;
+    return best;
+  }
+
   async function load() {
-    $('admin-card').hidden = true;
     if (!(await findSession())) {
+      belongsTo(null);
       show(false);
       if (BUY) say('signin-msg', 'Sign in, or create a free Doodcom account, to get Pro. It goes on your account, for all your devices.');
       return;
@@ -382,12 +447,14 @@ footer a { color: #7c7e72; margin-right: 16px; }
       var since = Number(localStorage.getItem(SINCE));
       if (!since) localStorage.setItem(SINCE, String(Date.now()));
       else if (Date.now() - since > DAYS * 86400000) {
-        await clients.main.auth.signOut({ scope: 'local' }); await clients.hub.auth.signOut({ scope: 'local' });
-        show(false);
+        await signOut();
         return say('signin-msg', 'It\'s been 30 days, so please sign in again.');
       }
     } catch (e) {}
     var user = (await sb.auth.getUser()).data.user;
+    belongsTo(user ? user.id : null);
+    // Whatever comes back after someone signed out, or this was asked again, is not drawn.
+    var mine = ++turn, stale = function () { return mine !== turn; };
     if (!user) return show(false);
     show(true);
     $('redeem-card').hidden = false;
@@ -407,58 +474,53 @@ footer a { color: #7c7e72; margin-right: 16px; }
       $('redeem-card').hidden = true;
       return;
     }
-    admin().catch(function () {});
+    admin(stale).catch(function () {});
     try {
       var j = await pro({ action: 'account' });
+      if (stale()) return;
       var current = (j.plans || []).filter(function (p) { return p.current; });
-      var best = current.find(function (p) { return p.tier === 'lifetime'; }) || current[0];
-      if (!best) {
-        $('plan').textContent = 'Free';
-        $('plan-note').innerHTML = 'Live TV and the TV guide are free. Pro adds films and series, catch-up, recording and more in Doodcom Player and Doodcom Hub: <a href="/pro/">get Pro</a>.';
-      } else {
-        $('plan').textContent = best.tier === 'lifetime' ? 'Pro · lifetime' : best.tier === 'year' ? 'Pro · yearly' : 'Pro · monthly';
-        $('plan-note').textContent = best.tier === 'lifetime' ? 'Yours for good. Thank you!'
-          : (best.product === 'code' ? 'From a code, until ' : 'Paid up until ') + date(best.expires) + '.';
-        var where = /^pro_/.test(best.product) ? 'play' : /^stripe_/.test(best.product) ? 'stripe' : null;
-        if (where && best.tier !== 'lifetime') { $('plan-manage').innerHTML = MANAGE[where]; $('plan-manage').hidden = false; }
-      }
+      var best = drawPlan(current);
+      var paid = current.filter(function (p) { return p.product !== 'code' && p.expires; })
+        .sort(function (a, b) { return new Date(b.expires) - new Date(a.expires); })[0];
+      drawDevices(j);
       if (BUY) {
         var buying = BUY;
         BUY = null;
         history.replaceState(null, '', location.pathname);
-        if (best && best.tier === 'lifetime') say('plan-msg', 'You already have Pro for good, so there\'s nothing to buy.');
-        else if (best && buying !== 'lifetime' && best.product !== 'code') {
-          say('plan-msg', 'You already have Pro until ' + date(best.expires) + '. To change to another plan, cancel this one first, or choose Lifetime.');
+        if (best && !best.expires) say('plan-msg', 'You already have Pro for good, so there\'s nothing to buy.');
+        else if (paid && buying !== 'lifetime') {
+          say('plan-msg', 'You already have Pro until ' + date(paid.expires) + '. To change to another plan, cancel this one first, or choose Lifetime.');
         } else {
           say('plan-msg', 'Taking you to the payment page…');
           try { return await shop(buying); } catch (e) { say('plan-msg', words(e), true); }
         }
       }
       if (THANKS) {
-        // Stripe tells Doodcom's server a moment after the payment page closes.
-        if (best) {
+        // Stripe tells Doodcom's server a moment after the payment page closes. It's only thanked for
+        // once the plan that was bought is there: another one may have been there all along.
+        var bought = current.find(function (p) { return BOUGHT ? p.product === 'stripe_' + BOUGHT : sourceOf(p) === 'stripe'; });
+        if (bought) {
           THANKS = false;
           history.replaceState(null, '', location.pathname);
-          var play = best.tier === 'lifetime' && current.some(function (p) { return /^pro_(month|year)$/.test(p.product); });
+          var play = !bought.expires && current.some(function (p) { return renews(p) && sourceOf(p) === 'play'; });
           say('plan-msg', 'Thank you! Pro is on your account. Sign in to Doodcom Player with this account to use it.' +
             (play ? ' You also have a Google Play subscription: cancel it in Google Play so you aren\'t charged for it again.' : ''));
         } else if (waited++ < 10) {
-          say('plan-msg', 'Thank you! Your payment went through. Pro will show here in a moment…');
-          setTimeout(load, 3000);
+          say('plan-msg', 'Checking your payment. This can take a moment…');
+          setTimeout(function () { if (!stale()) load(); }, 3000);
         } else {
-          say('plan-msg', 'Your payment went through, but Pro hasn\'t reached your account yet. Reload this page in a minute, or email support@doodcom.com.', true);
+          say('plan-msg', 'Your payment hasn\'t shown up on this account yet. Reload this page in a minute. If you paid with a different Doodcom account, sign in to that one. Still not there? Email support@doodcom.com.', true);
         }
       }
-      drawDevices(j);
     } catch (e) {
-      $('plan').textContent = 'Free';
-      $('plan-note').textContent = 'Pro details aren\'t available just now.';
+      if (stale()) return;
+      $('plan').textContent = 'Can\'t check';
+      $('plan-note').textContent = 'We couldn\'t check your plan just now. Nothing has changed: reload this page in a moment.';
       $('devices').innerHTML = '<p class="note">Your devices aren\'t available just now.</p>';
     }
   }
 
-  $('signin-form').onsubmit = async function (e) {
-    e.preventDefault();
+  form('signin-form', 'signin-msg', async function () {
     say('signin-msg', '');
     var email = $('email').value.trim(), pw = $('password').value;
     startSignIn($('remember').checked);
@@ -468,8 +530,8 @@ footer a { color: #7c7e72; margin-right: 16px; }
       if (h.error) return say('signin-msg', words(r.error), true);
     }
     $('password').value = '';
-    load();
-  };
+    await load();
+  });
   $('to-register').onclick = function (e) {
     e.preventDefault(); history.replaceState(null, '', '#register'); show(false);
     $('reg-email').value = $('email').value; say('register-msg', '');
@@ -477,8 +539,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
   $('to-signin').onclick = function (e) {
     e.preventDefault(); history.replaceState(null, '', '#signin'); show(false);
   };
-  $('register-form').onsubmit = async function (e) {
-    e.preventDefault();
+  form('register-form', 'register-msg', async function () {
     say('register-msg', '');
     var email = $('reg-email').value.trim(), pw = $('reg-password').value, name = $('reg-name').value.trim();
     if (!NAME_OK.test(name)) return say('register-msg', 'Choose a username of 2 to 20 letters or numbers.', true);
@@ -487,7 +548,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
     startSignIn(true);
     // An account made in the original Doodcom Hub app already signs in here.
     var old = await clients.hub.auth.signInWithPassword({ email: email, password: pw });
-    if (!old.error) { $('reg-password').value = ''; return load(); }
+    if (!old.error) { $('reg-password').value = ''; $('reg-password2').value = ''; return load(); }
     var r = await clients.main.auth.signUp({ email: email, password: pw, options: { data: { username: name } } });
     if (r.error) {
       if (/already registered|already exists/i.test(r.error.message || '')) return say('register-msg', 'There\'s already an account for that email. Sign in instead.', true);
@@ -496,9 +557,18 @@ footer a { color: #7c7e72; margin-right: 16px; }
     $('reg-password').value = ''; $('reg-password2').value = '';
     if (!r.data.session) return say('register-msg', 'Check your email to confirm your account, then sign in.');
     history.replaceState(null, '', location.pathname);
-    load();
-  };
-  $('signout').onclick = async function () { storage.removeItem('doodcom-admin'); await clients.main.auth.signOut({ scope: 'local' }); await clients.hub.auth.signOut({ scope: 'local' }); show(false); };
+    await load();
+  });
+  async function signOut() {
+    // The admin page may be open in another tab: this tells it (it can't see this tab's own storage).
+    storage.removeItem('doodcom-admin');
+    try { localStorage.setItem('doodcom-signed-out', String(Date.now())); } catch (e) {}
+    belongsTo(null);
+    show(false);
+    await clients.main.auth.signOut({ scope: 'local' });
+    await clients.hub.auth.signOut({ scope: 'local' });
+  }
+  $('signout').onclick = signOut;
 
   $('forgot').onclick = function () {
     $('signin').hidden = true; $('reset').hidden = false;
@@ -506,43 +576,43 @@ footer a { color: #7c7e72; margin-right: 16px; }
     $('reset-email').value = $('email').value;
     say('reset-msg', '');
   };
-  document.querySelector('#reset-ask .soft').onclick = function () { show(false); };
-  $('reset-ask').onsubmit = async function (e) {
-    e.preventDefault();
+  document.querySelector('#reset-ask .soft').onclick = function () { $('reset-ask').reset(); $('reset-set').reset(); show(false); };
+  form('reset-ask', 'reset-msg', async function () {
     var em = $('reset-email').value.trim();
     // Asks both servers: only the one holding this address sends a code (the other says nothing).
-    var r = await clients.main.auth.resetPasswordForEmail(em);
-    await clients.hub.auth.resetPasswordForEmail(em);
-    if (r.error) return say('reset-msg', words(r.error), true);
-    $('reset-ask').hidden = true; $('reset-set').hidden = false; say('reset-msg', '');
-  };
-  $('reset-set').onsubmit = async function (e) {
-    e.preventDefault();
-    if ($('reset-password').value !== $('reset-password2').value) return say('reset-msg', 'The two passwords don\'t match.', true);
+    var asked = await Promise.all([clients.main, clients.hub].map(function (c) {
+      return c.auth.resetPasswordForEmail(em).catch(function (e) { return { error: e }; });
+    }));
+    var main = asked[0].error, hub = asked[1].error;
+    if (main && hub) return say('reset-msg', words(main), true);
+    $('reset-ask').hidden = true; $('reset-set').hidden = false;
+    if (main) say('reset-msg', words(main) + ' If you already have a code, or your account is from the original Doodcom Hub app, enter the code here.', true);
+    else say('reset-msg', hub ? 'Accounts from the original Doodcom Hub app can\'t be sent a code just now. Try again later if yours is one.' : '');
+  });
+  form('reset-set', 'reset-msg', async function () {
+    var pw = $('reset-password').value;
+    if (pw !== $('reset-password2').value) return say('reset-msg', 'The two passwords don\'t match.', true);
     var em2 = $('reset-email').value.trim(), code = $('reset-code').value.trim();
+    startSignIn(true); // a right code signs in
     var v = await clients.main.auth.verifyOtp({ email: em2, token: code, type: 'recovery' });
     var which = clients.main;
     if (v.error) { v = await clients.hub.auth.verifyOtp({ email: em2, token: code, type: 'recovery' }); which = clients.hub; }
     if (v.error) return say('reset-msg', words(v.error), true);
-    var u = await which.auth.updateUser({ password: $('reset-password').value });
+    var u = await which.auth.updateUser({ password: pw });
     if (u.error) return say('reset-msg', words(u.error), true);
-    $('reset-password').value = '';
-    load();
-  };
+    $('reset-ask').reset(); $('reset-set').reset();
+    await load();
+  });
 
-  $('redeem-form').onsubmit = async function (e) {
-    e.preventDefault();
-    var button = document.querySelector('#redeem-form button');
-    button.disabled = true;
+  form('redeem-form', 'redeem-msg', async function () {
     say('redeem-msg', '');
-    try {
-      await pro({ action: 'redeem', code: $('redeem-code').value });
-      $('redeem-code').value = '';
-      say('redeem-msg', 'Your code worked. Pro is on your account: sign in to it in the app and Pro unlocks there.');
-      load();
-    } catch (err) { say('redeem-msg', words(err), true); }
-    button.disabled = false;
-  };
+    var whose = shownFor;
+    await pro({ action: 'redeem', code: $('redeem-code').value });
+    if (shownFor !== whose) return;
+    $('redeem-code').value = '';
+    say('redeem-msg', 'Your code worked. Pro is on your account: sign in to it in the app and Pro unlocks there.');
+    load();
+  });
 
   async function saveName(name, msg) {
     if (!NAME_OK.test(name)) return say(msg, 'Choose a username of 2 to 20 letters or numbers.', true);
@@ -551,7 +621,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
     $('who-name').textContent = name;
     $('ask-name').hidden = true;
   }
-  $('ask-form').onsubmit = function (e) { e.preventDefault(); saveName($('ask-input').value.trim(), 'ask-msg'); };
+  form('ask-form', 'ask-msg', function () { return saveName($('ask-input').value.trim(), 'ask-msg'); });
 
   // Big account changes need the current password, so someone at a borrowed signed-in browser
   // can't take the account. It's checked on a separate, throwaway sign-in that is then ended.
@@ -569,31 +639,36 @@ footer a { color: #7c7e72; margin-right: 16px; }
   }
   var WRONG = 'That password isn\'t right. Use the one you sign in with.';
 
-  $('pw-form').onsubmit = async function (e) {
-    e.preventDefault();
-    if ($('new-password').value !== $('new-password2').value) return say('pw-msg', 'The two passwords don\'t match.', true);
-    var right = await passwordRight($('pw-current').value);
+  form('pw-form', 'pw-msg', async function () {
+    var now = $('pw-current').value, next = $('new-password').value, whose = shownFor;
+    if (next !== $('new-password2').value) return say('pw-msg', 'The two passwords don\'t match.', true);
+    var right = await passwordRight(now);
+    if (shownFor !== whose) return;
     $('pw-current').value = '';
     if (!right) return say('pw-msg', WRONG, true);
-    var r = await sb.auth.updateUser({ password: $('new-password').value });
+    var r = await sb.auth.updateUser({ password: next });
+    if (shownFor !== whose) return;
     $('new-password').value = '';
     $('new-password2').value = '';
     say('pw-msg', r.error ? words(r.error) : 'Your password has been changed. Use the new one in the app next time you sign in.', !!r.error);
-  };
-  $('email-form').onsubmit = async function (e) {
-    e.preventDefault();
-    if ($('new-email').value.trim().toLowerCase() !== $('new-email2').value.trim().toLowerCase()) return say('email-msg', 'The two email addresses don\'t match.', true);
-    var right = await passwordRight($('email-current').value);
+  });
+  form('email-form', 'email-msg', async function () {
+    var pw = $('email-current').value, next = $('new-email').value.trim(), whose = shownFor;
+    if (next.toLowerCase() !== $('new-email2').value.trim().toLowerCase()) return say('email-msg', 'The two email addresses don\'t match.', true);
+    var right = await passwordRight(pw);
+    if (shownFor !== whose) return;
     $('email-current').value = '';
     if (!right) return say('email-msg', WRONG, true);
-    var r = await sb.auth.updateUser({ email: $('new-email').value.trim() });
+    var r = await sb.auth.updateUser({ email: next });
+    if (shownFor !== whose) return;
     if (r.error) return say('email-msg', words(r.error), true);
-    var now = r.data && r.data.user && r.data.user.email;
-    say('email-msg', now === $('new-email').value.trim()
-      ? 'Your email is now ' + now + '. Use it to sign in from now on.'
+    var is = r.data && r.data.user && r.data.user.email;
+    say('email-msg', is === next
+      ? 'Your email is now ' + is + '. Use it to sign in from now on.'
       : 'Check your email: we\'ve sent a link to confirm the change.');
+    $('new-email').value = ''; $('new-email2').value = '';
     load();
-  };
+  });
 
   $('confirm-delete').oninput = function () { $('delete').disabled = this.value.trim() !== 'DELETE'; };
   $('delete').onclick = async function () {
@@ -608,8 +683,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
     if (r.error && r.error.code === 'PGRST202') r = await sb.rpc('delete_my_account');
     $('delete-current').value = '';
     if (r.error) { this.disabled = false; return say('delete-msg', words(r.error), true); }
-    await sb.auth.signOut();
-    show(false);
+    await signOut();
     say('signin-msg', 'Your account has been deleted.');
   };
 

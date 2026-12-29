@@ -13,6 +13,9 @@
 
   var borrowing = false; // using the sign-in from doodcom.com/account
   var reports = [], current = null, showing = 'open', loadedAt = 0, details = {};
+  // [turn] changes when the page is locked, so an answer still on its way isn't shown afterwards.
+  // [saves] counts the notes saved, so a list asked for before one doesn't bring back the old words.
+  var turn = 0, saves = 0, whose = '', noteWas = '';
 
   // ---------------------------------------------------------------- Signing in
 
@@ -95,9 +98,23 @@
   function say(id, text) { $(id).textContent = text || ''; $(id).hidden = !text; }
   function only(id) { ['signin', 'refused', 'reports'].forEach(function (s) { $(s).hidden = s !== id; }); }
   function askToSignIn(why) {
-    reports = []; details = {}; current = null;
-    only('signin'); $('who').hidden = true; $('list').textContent = ''; $('r-log').textContent = ''; $('open').hidden = true; $('pick').hidden = false;
-    say('signin-msg', why);
+    turn++;
+    reports = []; details = {}; current = null; whose = ''; noteWas = '';
+    ['who-email', 'list', 'r-code', 'r-facts', 'r-words', 'r-lines', 'r-log', 'r-saved', 'count-open', 'count-done', 'count-all'].forEach(function (id) { $(id).textContent = ''; });
+    ['search', 'r-note', 'r-find', 'password'].forEach(function (id) { $(id).value = ''; });
+    document.title = 'Doodcom admin';
+    only('signin'); $('who').hidden = true; $('open').hidden = true; $('pick').hidden = false;
+    say('list-msg'); say('signin-msg', why);
+  }
+  // Reports aren't left on the screen once the sign-in they were read with has gone or changed: it
+  // may have been ended in another tab, or run out while nobody was here.
+  function check() {
+    if ($('signin').hidden === false || !whose) return;
+    var s = stored();
+    if (s && Date.now() - s.since > DAYS * 86400000) { forget(); s = null; }
+    s = s || lent();
+    if (!s) askToSignIn(borrowing ? 'That sign-in has ended. Open this page from My account again, or sign in here.' : 'You\'ve been signed out.');
+    else if (s.email !== whose) { askToSignIn(); start(); }
   }
   function trouble(id, e) { if (e.status === 401) askToSignIn(e.message); else say(id, e.message || String(e)); }
   function when(iso) { return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
@@ -114,33 +131,57 @@
     var s = stored() || lent();
     if (!s) return askToSignIn();
     borrowing = !stored();
+    whose = s.email;
+    var mine = turn;
     $('who-email').textContent = s.email || '';
     $('signout').hidden = borrowing; // signing out is done where they signed in
     $('who').hidden = false;
     try {
-      if (await data('rpc/is_report_reader', 'POST', {}) !== true) {
+      var may = await data('rpc/is_report_reader', 'POST', {});
+      if (mine !== turn) return;
+      if (may !== true) {
         if (borrowing) return askToSignIn();
         $('refused-why').textContent = 'This account can\'t read the reports. Sign out, then sign in with the one that can.';
         return only('refused');
       }
     } catch (e) {
+      if (mine !== turn) return;
       if (e.status === 401) return askToSignIn(e.message);
       $('refused-why').textContent = e.status === 404 ? 'Reading reports isn\'t switched on yet.' : e.message;
       return only('refused');
     }
     only('reports');
     await load();
-    openFromAddress();
+    if (mine === turn) openFromAddress();
   }
 
   async function load() {
+    var mine = turn;
     $('refresh').disabled = true;
     try {
-      reports = await data('problem_reports?select=id,code,created_at,app,version,device,message,done_at,note&order=id.desc&limit=300');
+      var rows, before;
+      do {
+        before = saves;
+        rows = await data('problem_reports?select=id,code,created_at,app,version,device,message,done_at,note&order=id.desc&limit=300');
+        if (mine !== turn) return;
+      } while (before !== saves);
+      reports = rows;
       loadedAt = Date.now();
+      // The open report carries on as the new copy of itself, keeping a note being written.
+      var again = current && reports.find(function (r) { return r.id === current.id; });
+      if (again) {
+        if ($('r-note').value === noteWas) $('r-note').value = noteWas = again.note;
+        current = again;
+        drawDone();
+      }
       say('list-msg');
       draw();
-    } catch (e) { trouble('list-msg', e); } finally { $('refresh').disabled = false; }
+    } catch (e) { if (mine === turn) trouble('list-msg', e); } finally { $('refresh').disabled = false; }
+  }
+
+  // A report's place in the address: its number, and its id as well if another has the same number.
+  function address(r) {
+    return reports.some(function (x) { return x.code === r.code && x.id !== r.id; }) ? r.code + '-' + r.id : r.code;
   }
 
   function draw() {
@@ -166,7 +207,7 @@
       add(b, 'small', app(r) + ' ' + r.version + ' · ' + r.device);
       add(b, 'span', r.message || 'No message', 'said');
       b.onclick = function () {
-        location.hash = r.code;
+        location.hash = address(r);
         open_(r);
         // On a phone the report is below the list.
         if (matchMedia('(max-width: 900px)').matches) $('report').scrollIntoView();
@@ -177,10 +218,13 @@
   }
 
   function openFromAddress() {
-    var code = location.hash.slice(1).toUpperCase();
-    if (!code || (current && current.code === code)) return;
-    var r = reports.find(function (x) { return x.code === code; });
-    if (r) open_(r); else say('list-msg', 'There is no report ' + code + ' here.');
+    var asked = location.hash.slice(1).toUpperCase().split('-'), code = asked[0], id = asked[1];
+    if (!code || $('reports').hidden) return;
+    var found = reports.filter(function (x) { return x.code === code && (!id || String(x.id) === id); });
+    if (current && found.some(function (x) { return x.id === current.id; })) return;
+    if (!found.length) return say('list-msg', 'There is no report ' + code + ' here.');
+    open_(found[0]);
+    if (found.length > 1) say('list-msg', found.length + ' reports have the number ' + code + '. This is the newest: search for it to see them all.');
   }
 
   async function open_(r) {
@@ -194,25 +238,28 @@
     facts.textContent = '';
     [['Sent', when(r.created_at)], ['App', app(r) + ' ' + r.version], ['Device', r.device]].forEach(function (f) { add(facts, 'dt', f[0]); add(facts, 'dd', f[1]); });
     $('r-words').textContent = r.message || 'Nothing: they sent it without a message.';
-    $('r-note').value = r.note;
+    $('r-note').value = noteWas = r.note;
     $('r-saved').textContent = '';
     $('r-find').value = '';
     $('r-trouble').checked = false;
     drawDone();
+    var mine = turn, here = function () { return mine === turn && !!current && current.id === r.id; };
     if (details[r.id] == null) {
       $('r-log').textContent = '';
       $('r-lines').textContent = 'Fetching it…';
       try {
         var rows = await data('problem_reports?select=details&id=eq.' + r.id);
+        if (mine !== turn) return;
         if (!rows.length) throw new Problem('That report has been cleared away to make room for newer ones.');
         details[r.id] = rows[0].details;
       } catch (e) {
-        if (current === r) $('r-lines').textContent = e.message;
+        if (mine !== turn) return;
+        if (here()) $('r-lines').textContent = e.message;
         if (e.status === 401) askToSignIn(e.message);
         return;
       }
     }
-    if (current === r) drawLog();
+    if (here()) drawLog();
   }
 
   function drawDone() {
@@ -232,12 +279,19 @@
     $('r-lines').textContent = shown.length === lines.length ? lines.length + ' lines, oldest first' : shown.length + ' of ' + lines.length + ' lines';
   }
 
+  // Saves a change. Whether that report is still the open one: another may have been chosen since.
   async function change(r, what) {
+    var mine = turn;
     var rows = await data('problem_reports?id=eq.' + r.id + '&select=done_at,note', 'PATCH', what);
+    if (mine !== turn) return false;
     if (!rows.length) throw new Problem('That report has been cleared away to make room for newer ones.');
-    r.done_at = rows[0].done_at;
-    r.note = rows[0].note;
+    saves++;
+    // The list may have been fetched again meanwhile, with a new copy of this report in it.
+    [r].concat(reports.filter(function (x) { return x.id === r.id; })).forEach(function (x) { x.done_at = rows[0].done_at; x.note = rows[0].note; });
+    var open = !!current && current.id === r.id;
+    if (open) noteWas = rows[0].note;
     draw();
+    return open;
   }
 
   // ---------------------------------------------------------------- Buttons
@@ -277,18 +331,34 @@
     setTimeout(function () { $('r-copy').textContent = 'Copy'; }, 2000);
   };
   $('r-done').onclick = async function () {
-    var r = current;
+    var r = current, mine = turn;
     $('r-done').disabled = true;
-    try { await change(r, { done_at: r.done_at ? null : new Date().toISOString(), note: $('r-note').value.trim() }); if (current === r) drawDone(); } catch (e) { trouble('list-msg', e); } finally { $('r-done').disabled = false; }
+    try {
+      if (await change(r, { done_at: r.done_at ? null : new Date().toISOString(), note: $('r-note').value.trim() })) drawDone();
+    } catch (e) { if (mine === turn) trouble('list-msg', e); } finally { $('r-done').disabled = false; }
   };
   $('r-save').onclick = async function () {
-    var r = current;
+    var r = current, mine = turn;
     $('r-save').disabled = true;
     $('r-saved').textContent = '';
-    try { await change(r, { note: $('r-note').value.trim() }); $('r-saved').textContent = 'Saved'; } catch (e) { if (e.status === 401) askToSignIn(e.message); else $('r-saved').textContent = e.message; } finally { $('r-save').disabled = false; }
+    try {
+      if (await change(r, { note: $('r-note').value.trim() })) $('r-saved').textContent = 'Saved';
+    } catch (e) {
+      if (mine !== turn) return;
+      if (e.status === 401) askToSignIn(e.message);
+      else say('list-msg', 'The note on ' + r.code + ' wasn\'t saved. ' + e.message);
+    } finally { $('r-save').disabled = false; }
   };
   window.addEventListener('hashchange', openFromAddress);
+  window.addEventListener('storage', function (e) {
+    // Signed out in My account: this tab may hold a sign-in of its own, which goes too.
+    if (e.key === 'doodcom-signed-out') { forget(); try { sessionStorage.removeItem('doodcom-main'); } catch (x) {} }
+    check();
+  });
+  window.addEventListener('pageshow', check);
+  setInterval(check, 30000);
   document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) check();
     if (!document.hidden && !$('reports').hidden && Date.now() - loadedAt > 60000) load();
   });
 
