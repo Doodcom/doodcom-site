@@ -43,6 +43,7 @@ button:disabled { opacity: .5; cursor: default; }
 .home { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid #3a3a31; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
 .home:hover { border-color: var(--lime); }
 .card.ask { border-color: var(--lime); }
+a.go { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 999px; background: var(--lime); color: var(--onlime); font-weight: 600; font-size: 16px; line-height: 1.2; text-decoration: none; }
 .check { display: flex; gap: 10px; align-items: center; color: var(--text); font-size: 15px; margin-top: 16px; cursor: pointer; }
 .check input { width: 20px; height: 20px; accent-color: var(--lime); margin: 0; }
 [hidden] { display: none !important; }
@@ -137,6 +138,13 @@ footer a { color: #7c7e72; margin-right: 16px; }
       <button class="soft" id="signout">Sign out</button>
     </section>
 
+    <!-- Only for the account that looks after the apps; the server decides (report_readers) -->
+    <section class="card ask" id="admin-card" hidden>
+      <h2>Admin</h2>
+      <div class="plan">Problem reports</div>
+      <p class="note" id="admin-note" style="margin:0"></p>
+      <a class="go" href="/admin/">Open problem reports</a>
+    </section>
 
     <section class="card">
       <h2>Your plan</h2>
@@ -352,7 +360,18 @@ footer a { color: #7c7e72; margin-right: 16px; }
       : 'You\'ve removed 2 devices in the last 30 days. You can remove another later.';
   }
 
+  // The way in to doodcom.com/admin, for an account the server lets read the problem reports.
+  async function admin() {
+    var may = await clients.main.rpc('is_report_reader');
+    if (may.error || may.data !== true) return;
+    var open = await clients.main.from('problem_reports').select('id', { count: 'exact', head: true }).is('done_at', null);
+    $('admin-note').textContent = (open.error || open.count == null ? '' : open.count === 0 ? 'Nothing new to look at. ' : open.count + ' to look at. ')
+      + 'Sent from the apps with "Report a problem". Only your account can see this.';
+    $('admin-card').hidden = false;
+  }
+
   async function load() {
+    $('admin-card').hidden = true;
     if (!(await findSession())) {
       show(false);
       if (BUY) say('signin-msg', 'Sign in, or create a free Doodcom account, to get Pro. It goes on your account, for all your devices.');
@@ -388,6 +407,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
       $('redeem-card').hidden = true;
       return;
     }
+    admin().catch(function () {});
     try {
       var j = await pro({ action: 'account' });
       var current = (j.plans || []).filter(function (p) { return p.current; });
@@ -478,7 +498,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
     history.replaceState(null, '', location.pathname);
     load();
   };
-  $('signout').onclick = async function () { await clients.main.auth.signOut({ scope: 'local' }); await clients.hub.auth.signOut({ scope: 'local' }); show(false); };
+  $('signout').onclick = async function () { storage.removeItem('doodcom-admin'); await clients.main.auth.signOut({ scope: 'local' }); await clients.hub.auth.signOut({ scope: 'local' }); show(false); };
 
   $('forgot').onclick = function () {
     $('signin').hidden = true; $('reset').hidden = false;

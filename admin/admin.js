@@ -11,6 +11,7 @@
   var TROUBLE = /error|exception|fail|couldn't|could not|crash|stall|closed by|low memory|out of memory|not responding|timed? ?out/i;
   var $ = function (id) { return document.getElementById(id); };
 
+  var borrowing = false; // using the sign-in from doodcom.com/account
   var reports = [], current = null, showing = 'open', loadedAt = 0, details = {};
 
   // ---------------------------------------------------------------- Signing in
@@ -20,6 +21,16 @@
   }
   function forget() {
     try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE); } catch (e) {}
+  }
+  // The sign-in from doodcom.com/account, so opening this page from there doesn't ask again. It is
+  // used only while it lasts (up to an hour) and never renewed here: a renewal works once, and that
+  // page needs it.
+  function lent() {
+    try {
+      var j = JSON.parse(localStorage.getItem('doodcom-main') || sessionStorage.getItem('doodcom-main'));
+      if (j && j.access_token && j.expires_at * 1000 - Date.now() > 60000) return { access: j.access_token, email: (j.user && j.user.email) || '' };
+    } catch (e) {}
+    return null;
   }
   function store(j, before) {
     var s = {
@@ -53,7 +64,11 @@
 
   async function access() {
     var s = stored();
-    if (!s) throw new Problem('Please sign in.', 401);
+    if (!s) {
+      var a = lent();
+      if (a) return a.access;
+      throw new Problem(borrowing ? 'Open this page from My account again, or sign in here.' : 'Please sign in.', 401);
+    }
     if (Date.now() - s.since > DAYS * 86400000) { forget(); throw new Problem('It\'s been 30 days, so please sign in again.', 401); }
     if (s.expires - Date.now() > 60000) return s.access;
     return alone(async function () {
@@ -96,12 +111,15 @@
   }
 
   async function start() {
-    var s = stored();
+    var s = stored() || lent();
     if (!s) return askToSignIn();
+    borrowing = !stored();
     $('who-email').textContent = s.email || '';
+    $('signout').hidden = borrowing; // signing out is done where they signed in
     $('who').hidden = false;
     try {
       if (await data('rpc/is_report_reader', 'POST', {}) !== true) {
+        if (borrowing) return askToSignIn();
         $('refused-why').textContent = 'This account can\'t read the reports. Sign out, then sign in with the one that can.';
         return only('refused');
       }

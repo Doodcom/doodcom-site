@@ -14,6 +14,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 20px 64px; }
 .logo .p { color: var(--lime); margin-left: .25em; }
 .lime { color: var(--lime); }
 .who { display: flex; align-items: center; gap: 14px; color: var(--dim); font-size: 14px; }
+.who a { color: var(--lime); white-space: nowrap; }
 h1, h2 { font-family: "Big Shoulders", sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1; margin: 0; }
 h1 { font-size: 40px; }
 h2 { font-size: 44px; color: var(--lime); letter-spacing: .02em; }
