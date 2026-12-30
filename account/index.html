@@ -37,6 +37,9 @@ button:disabled { opacity: .5; cursor: default; }
 .row:last-child { border-bottom: 0; }
 .row small { color: var(--dim); display: block; }
 .row button { margin: 0; padding: 8px 16px; font-size: 14px; }
+.row .pair { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.naming { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; width: 100%; }
+.naming label { flex: 1 1 220px; margin: 0; }
 .note { color: var(--dim); font-size: 15px; }
 .msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(200,244,50,.10); }
 .msg.bad { background: rgba(255,107,90,.12); color: #ffb4aa; }
@@ -173,8 +176,9 @@ footer a { color: #7c7e72; margin-right: 16px; }
 
     <section class="card">
       <h2>Your devices</h2>
-      <p class="note">Pro works on up to 5 devices signed in to this account. You can remove up to 5 every 30 days, to make room for new ones. Deleting the app doesn't remove a device: do that here.</p>
+      <p class="note">Pro works on up to 5 devices signed in to this account. You can remove up to 5 every 30 days, to make room for new ones. Deleting the app doesn't remove a device: do that here. Got two the same? Choose Rename to give each one a name, such as Bedroom.</p>
       <div id="devices"></div>
+      <datalist id="rooms"><option>Living room<option>Bedroom<option>Kitchen<option>Dining room<option>Kids' room<option>Spare room<option>Office<option>Loft</datalist>
       <p class="note" id="removals"></p>
       <div id="devices-msg" class="msg" hidden></div>
     </section>
@@ -360,6 +364,46 @@ footer a { color: #7c7e72; margin-right: 16px; }
     return j;
   }
 
+  /// Turns a device's row into a box to type its name in ("Bedroom"). An empty box takes the name off.
+  function nameDevice(row, d, j) {
+    say('devices-msg', '');
+    var f = document.createElement('form');
+    f.className = 'naming';
+    var label = document.createElement('label');
+    label.textContent = 'Name for ' + d.name;
+    var i = document.createElement('input');
+    i.type = 'text';
+    i.maxLength = 40;
+    i.value = d.label || '';
+    i.placeholder = 'For example: Bedroom';
+    i.setAttribute('list', 'rooms');
+    i.autocomplete = 'off';
+    label.appendChild(i);
+    var save = document.createElement('button');
+    save.textContent = 'Save';
+    save.className = 'main';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'soft';
+    cancel.textContent = 'Cancel';
+    cancel.onclick = function () { drawDevices(j); };
+    var buttons = document.createElement('div');
+    buttons.className = 'pair';
+    buttons.appendChild(save);
+    buttons.appendChild(cancel);
+    f.appendChild(label);
+    f.appendChild(buttons);
+    f.onsubmit = async function (e) {
+      e.preventDefault();
+      save.disabled = true;
+      try { drawDevices(await pro({ action: 'rename', rename: d.id, label: i.value.trim() })); }
+      catch (x) { say('devices-msg', words(x), true); save.disabled = false; }
+    };
+    row.textContent = '';
+    row.appendChild(f);
+    i.focus();
+  }
+
   function drawDevices(j) {
     var list = $('devices');
     list.textContent = '';
@@ -369,25 +413,34 @@ footer a { color: #7c7e72; margin-right: 16px; }
     (j.devices || []).forEach(function (d) {
       var row = document.createElement('div');
       row.className = 'row';
+      var called = d.label || d.name;
       var info = document.createElement('div');
-      info.textContent = d.name;
+      info.textContent = called;
       var seen = document.createElement('small');
-      seen.textContent = d.lastSeen ? 'Last used ' + date(d.lastSeen) : '';
+      seen.textContent = [d.label ? d.name : '', d.lastSeen ? 'Last used ' + date(d.lastSeen) : ''].filter(Boolean).join(' · ');
       info.appendChild(seen);
+      var buttons = document.createElement('div');
+      buttons.className = 'pair';
+      var r = document.createElement('button');
+      r.className = 'soft';
+      r.textContent = 'Rename';
+      r.onclick = function () { nameDevice(row, d, j); };
+      buttons.appendChild(r);
       var b = document.createElement('button');
       b.className = 'soft';
       b.textContent = 'Remove';
       b.disabled = !(j.removalsLeft > 0);
       b.onclick = async function () {
-        if (!confirm('Remove ' + d.name + ' from your Pro?')) return;
+        if (!confirm('Remove ' + called + ' from your Pro?')) return;
         b.disabled = true;
         try {
           drawDevices(await pro({ action: 'remove', remove: d.id }));
-          say('devices-msg', d.name + ' was removed.');
+          say('devices-msg', called + ' was removed.');
         } catch (e) { say('devices-msg', words(e), true); b.disabled = false; }
       };
+      buttons.appendChild(b);
       row.appendChild(info);
-      row.appendChild(b);
+      row.appendChild(buttons);
       list.appendChild(row);
     });
     $('removals').textContent = j.removalsLeft > 0
