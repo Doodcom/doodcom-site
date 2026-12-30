@@ -173,7 +173,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
 
     <section class="card">
       <h2>Your devices</h2>
-      <p class="note">Pro works on up to 5 devices signed in to this account. You can remove 2 every 30 days, to make room for a new one.</p>
+      <p class="note">Pro works on up to 5 devices signed in to this account. You can remove up to 5 every 30 days, to make room for new ones. Deleting the app doesn't remove a device: do that here.</p>
       <div id="devices"></div>
       <p class="note" id="removals"></p>
       <div id="devices-msg" class="msg" hidden></div>
@@ -392,7 +392,7 @@ footer a { color: #7c7e72; margin-right: 16px; }
     });
     $('removals').textContent = j.removalsLeft > 0
       ? 'You can remove ' + j.removalsLeft + ' more ' + (j.removalsLeft === 1 ? 'device' : 'devices') + ' in the next 30 days.'
-      : 'You\'ve removed 2 devices in the last 30 days. You can remove another later.';
+      : 'You\'ve removed as many devices as you can for now. You can remove another later.';
   }
 
   // The way in to doodcom.com/admin, for an account the server lets read the problem reports.
